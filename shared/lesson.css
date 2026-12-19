@@ -88,11 +88,20 @@ blockquote p { margin: 0; }
 .key { border: 1px solid var(--rule); border-left: 3px solid var(--accent); background: var(--panel); padding: 0.7rem 1rem; border-radius: 0 6px 6px 0; font-weight: 500; }
 
 .katex { font-size: 1.05em; }
+.nobreak { white-space: nowrap; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2rem 0; }
 
 table.plain { border-collapse: collapse; width: 100%; font-size: 0.95rem; margin: 0.8rem 0; }
 table.plain th, table.plain td { border-bottom: 1px solid var(--rule); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
 table.plain th { font: 600 0.8rem var(--sans); color: var(--muted); }
+
+/* « À retenir »: a framed box. */
+section.takeaways {
+  margin: 2.6rem 0; padding: 0.2rem 1.4rem 0.4rem; border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--panel);
+}
+section.takeaways > h2 { margin-top: 1rem; }
+section.takeaways li { margin-bottom: 0.4rem; }
 
 ol.exercises > li { margin-bottom: 1.2rem; }
 ol.exercises > li.advanced::marker { color: var(--accent-2); }
@@ -165,6 +174,7 @@ table.results td.sym { color: var(--muted); }
 .runnable-hint code { font-size: 0.95em; }
 
 /* ---------- the list of lessons ---------- */
+img.hero { display: block; width: 100%; height: auto; border-radius: 8px; margin: 0.5rem 0 1.5rem; }
 .intro { font-size: 1.05rem; }
 .lessons { list-style: none; padding: 0; margin: 1.5rem 0; }
 .lessons li { border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 0.8rem; background: var(--panel); }

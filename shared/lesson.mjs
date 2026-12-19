@@ -262,6 +262,20 @@ export function math(el) {
       throwOnError: false,
     });
   }
+  // A formula keeps the punctuation that follows it on its line: "R_A, et" never breaks
+  // before the comma.
+  for (let k of el.querySelectorAll('.katex:not(.katex-display .katex)')) {
+    // auto-render puts each formula in a span of its own: look past it.
+    if (k.parentNode.tagName === 'SPAN' && k.parentNode.childNodes.length === 1 && !k.parentNode.className) k = k.parentNode;
+    const next = k.nextSibling;
+    const m = next && next.nodeType === 3 && next.data.match(/^[,.;:!?)\u00a0»]+/);
+    if (!m || k.parentNode.classList.contains('nobreak')) continue;
+    const wrap = document.createElement('span');
+    wrap.className = 'nobreak';
+    k.replaceWith(wrap);
+    wrap.append(k, m[0]);
+    next.data = next.data.slice(m[0].length);
+  }
 }
 
 // ---------- start ----------

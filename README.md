@@ -40,7 +40,8 @@ lessons/NN-name/examples/    The code blocks of the page, name.fr.mjs and name.e
 lib/                         Shared by the lessons: MRG32k3a random numbers, the normal distribution
 shared/                      The page machinery: language, formulas, code that runs, charts, style
 shared/vendor/               KaTeX and CodeMirror (MIT, see shared/vendor/README.md)
-tools/                       Repository checks, and a headless-browser smoke test
+shared/img/hero.jpg          The picture of the list of lessons (made by tools/hero/)
+tools/                       Repository checks, a headless-browser smoke test, the picture's script
 deploy.sh                    Copies the lessons into a site folder
 ```
 
