@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance mathématique</title>
+<meta name="description" content="Des mini-leçons de finance mathématique, chacune sur une question précise, avec les dérivations et du code JavaScript à exécuter dans la page. / Mini-lessons in mathematical finance, each on one precise question, with the derivations and JavaScript code to run in the page.">
+<link rel="stylesheet" href="shared/lesson.css">
+</head>
+<body data-title-fr="Finance mathématique" data-title-en="Mathematical finance">
+<script src="shared/lang.js"></script>
+
+<header class="top">
+  <a class="back" href="/" data-host-home hidden><span lang="fr">← Accueil</span><span lang="en">← Home</span></a>
+  <button type="button" class="lang-toggle" hidden></button>
+</header>
+
+<main>
+  <header class="lesson-head">
+    <h1><span lang="fr">Finance mathématique</span><span lang="en">Mathematical finance</span></h1>
+  </header>
+  <p class="intro" lang="fr">Des mini-leçons, chacune sur une question précise posée par des étudiants. Chaque leçon tient seule : la question, le modèle et ses hypothèses, la dérivation, puis du code à modifier et à exécuter dans la page. Le niveau va du secondaire à la maîtrise, et il est indiqué pour chaque section.</p>
+  <p class="intro" lang="en">Mini-lessons, each on one precise question asked by students. Every lesson stands on its own: the question, the model and its assumptions, the derivation, then code to change and run in the page. The level goes from high school to graduate school, and it is shown for each section.</p>
+
+  <ol class="lessons">
+    <li>
+      <a class="title" href="lessons/01-means/"><span lang="fr">Moyenne arithmétique ou moyenne géométrique&nbsp;?</span><span lang="en">Arithmetic or geometric mean?</span></a>
+      <p lang="fr">Un placement gagne 50&nbsp;% puis perd 50&nbsp;% : rendement moyen nul, et pourtant on a perdu le quart de sa mise. Rendements simples et log-rendements, frein de volatilité, espérance et médiane de la richesse.</p>
+      <p lang="en">An investment gains 50 % then loses 50 %: zero average return, and yet a quarter of the stake is gone. Simple and log returns, volatility drag, expected and median wealth.</p>
+      <p class="levels"><span class="level level-1" lang="fr">Secondaire et cégep</span><span class="level level-1" lang="en">High school and college</span><span class="level level-3" lang="fr">Université</span><span class="level level-3" lang="en">University</span></p>
+    </li>
+  </ol>
+
+  <p lang="fr">Le code est dans le dépôt <a href="https://github.com/fbastin/finance-lessons">finance-lessons</a>, avec ses tests : chaque leçon peut aussi s’exécuter avec Node.js.</p>
+  <p lang="en">The code is in the <a href="https://github.com/fbastin/finance-lessons">finance-lessons</a> repository, with its tests: every lesson can also run with Node.js.</p>
+</main>
+
+<script type="module">
+  import { start } from './shared/lesson.mjs';
+  start();
+</script>
+</body>
+</html>

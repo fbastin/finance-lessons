@@ -1,0 +1,13 @@
+{
+  "name": "finance-lessons",
+  "version": "0.1.0",
+  "description": "Mini-lessons in mathematical finance, with code to run in the page and in Node.js",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test lib/ lessons/ tools/",
+    "serve": "python3 -m http.server 8000"
+  }
+}
