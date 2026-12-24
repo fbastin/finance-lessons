@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moyenne arithmétique ou moyenne géométrique ? · Finance mathématique</title>
+<title>Moyenne arithmétique ou moyenne géométrique? · Finance mathématique</title>
 <meta name="description" content="Moyenne arithmétique et moyenne géométrique des rendements, rendements simples et log-rendements, frein de volatilité, espérance et médiane de la richesse : une mini-leçon avec du code à exécuter. / Arithmetic and geometric means of returns, simple and log returns, volatility drag, expected and median wealth: a mini-lesson with code to run.">
 <link rel="stylesheet" href="../../shared/vendor/katex/katex.min.css">
 <link rel="stylesheet" href="../../shared/lesson.css">
 </head>
-<body data-title-fr="Moyenne arithmétique ou moyenne géométrique ? · Finance mathématique" data-title-en="Arithmetic or geometric mean? · Mathematical finance">
+<body data-title-fr="Moyenne arithmétique ou moyenne géométrique? · Finance mathématique" data-title-en="Arithmetic or geometric mean? · Mathematical finance">
 <script src="../../shared/lang.js"></script>
 
 <header class="top">
@@ -20,7 +20,7 @@
 
 <header class="lesson-head">
   <p class="kicker"><span lang="fr">Leçon 1</span><span lang="en">Lesson 1</span></p>
-  <h1><span lang="fr">Moyenne arithmétique ou moyenne géométrique&nbsp;?</span><span lang="en">Arithmetic or geometric mean?</span></h1>
+  <h1><span lang="fr">Moyenne arithmétique ou moyenne géométrique?</span><span lang="en">Arithmetic or geometric mean?</span></h1>
   <p class="levels">
     <span class="level level-1" lang="fr">Secondaire et cégep : sections 1 à 7</span>
     <span class="level level-1" lang="en">High school and college: sections 1 to 7</span>
@@ -32,7 +32,7 @@
 <section id="question">
   <h2><span lang="fr">1. La question</span><span lang="en">1. The question</span></h2>
   <blockquote>
-    <p lang="fr">Un fonds gagne 50&nbsp;% la première année et perd 50&nbsp;% la deuxième. Son rendement moyen est de 0&nbsp;%, et pourtant les 1000&nbsp;$ placés au départ n’en valent plus que 750. Où sont passés les 250&nbsp;$&nbsp;?</p>
+    <p lang="fr">Un fonds gagne 50&nbsp;% la première année et perd 50&nbsp;% la deuxième. Son rendement moyen est de 0&nbsp;%, et pourtant les 1000&nbsp;$ placés au départ n’en valent plus que 750. Où sont passés les 250&nbsp;$?</p>
     <p lang="en">A fund gains 50 % in its first year and loses 50 % in its second. Its average return is 0 %, and yet the $1000 invested at the start is now worth $750. Where did the $250 go?</p>
   </blockquote>
   <p lang="fr">Rien n’a disparu : la moyenne de 0&nbsp;% répond à une autre question que celle qu’on lui pose. Il existe deux façons de faire la moyenne des rendements, qui mesurent deux choses différentes, et les confondre est l’une des erreurs les plus fréquentes en finance.</p>
@@ -56,7 +56,7 @@
   <p lang="fr">La <b>moyenne arithmétique</b> est celle qu’on apprend à l’école :</p>
   <p lang="en">The <b>arithmetic mean</b> is the one taught at school:</p>
   \[ R_A = \frac{1}{n} \sum_{t=1}^{n} R_t . \]
-  <p lang="fr">La <b>moyenne géométrique</b> répond à une autre question : quel rendement <em>constant</em>, obtenu à chaque période, aurait mené à la même richesse finale&nbsp;? C’est le nombre \(R_G\) tel que \((1 + R_G)^n = \prod_t (1 + R_t)\), soit</p>
+  <p lang="fr">La <b>moyenne géométrique</b> répond à une autre question : quel rendement <em>constant</em>, obtenu à chaque période, aurait mené à la même richesse finale? C’est le nombre \(R_G\) tel que \((1 + R_G)^n = \prod_t (1 + R_t)\), soit</p>
   <p lang="en">The <b>geometric mean</b> answers another question: what <em>constant</em> return, earned every period, would have led to the same final wealth? It is the number \(R_G\) such that \((1 + R_G)^n = \prod_t (1 + R_t)\), that is</p>
   \[ R_G = \Bigl( \prod_{t=1}^{n} (1 + R_t) \Bigr)^{1/n} - 1 . \]
   <p lang="fr">Sur plusieurs années, on l’appelle aussi le <b>taux de croissance annuel composé</b> (TCAC). Dans l’exemple, \(R_A = (0{,}5 - 0{,}5)/2 = 0\) mais \(R_G = \sqrt{1{,}5 \times 0{,}5} - 1 = \sqrt{0{,}75} - 1 \approx -13{,}4\,\%\). Et en effet, \(1000 \times 0{,}866^2 \approx 750\) : c’est \(R_G\), et non \(R_A\), qui décrit ce qui est arrivé à l’argent.</p>
@@ -145,10 +145,10 @@
       <th><span lang="fr">La moyenne</span><span lang="en">The mean</span></th>
     </tr></thead>
     <tbody>
-      <tr><td><span lang="fr">Qu’a rapporté ce placement, par année, sur les dix dernières années&nbsp;?</span><span lang="en">What did this investment earn, per year, over the last ten years?</span></td><td>\(R_G\)</td></tr>
-      <tr><td><span lang="fr">Quel rendement attendre l’an prochain (une seule période)&nbsp;?</span><span lang="en">What return should be expected next year (a single period)?</span></td><td><span lang="fr">\(R_A\), estimateur sans biais de \(E[R]\)</span><span lang="en">\(R_A\), an unbiased estimator of \(E[R]\)</span></td></tr>
-      <tr><td><span lang="fr">Quelle est l’espérance de la richesse dans \(n\) ans&nbsp;?</span><span lang="en">What is the expected wealth in \(n\) years?</span></td><td><span lang="fr">\((1 + E[R])^n\) si les années sont indépendantes</span><span lang="en">\((1 + E[R])^n\) if the years are independent</span></td></tr>
-      <tr><td><span lang="fr">Que deviendra la richesse d’un investisseur typique sur \(n\) ans&nbsp;?</span><span lang="en">What will become of a typical investor’s wealth over \(n\) years?</span></td><td><span lang="fr">la croissance géométrique (section 8)</span><span lang="en">geometric growth (section 8)</span></td></tr>
+      <tr><td><span lang="fr">Qu’a rapporté ce placement, par année, sur les dix dernières années?</span><span lang="en">What did this investment earn, per year, over the last ten years?</span></td><td>\(R_G\)</td></tr>
+      <tr><td><span lang="fr">Quel rendement attendre l’an prochain (une seule période)?</span><span lang="en">What return should be expected next year (a single period)?</span></td><td><span lang="fr">\(R_A\), estimateur sans biais de \(E[R]\)</span><span lang="en">\(R_A\), an unbiased estimator of \(E[R]\)</span></td></tr>
+      <tr><td><span lang="fr">Quelle est l’espérance de la richesse dans \(n\) ans?</span><span lang="en">What is the expected wealth in \(n\) years?</span></td><td><span lang="fr">\((1 + E[R])^n\) si les années sont indépendantes</span><span lang="en">\((1 + E[R])^n\) if the years are independent</span></td></tr>
+      <tr><td><span lang="fr">Que deviendra la richesse d’un investisseur typique sur \(n\) ans?</span><span lang="en">What will become of a typical investor’s wealth over \(n\) years?</span></td><td><span lang="fr">la croissance géométrique (section 8)</span><span lang="en">geometric growth (section 8)</span></td></tr>
     </tbody>
   </table>
   <p lang="fr">Un fonds qui présenterait la moyenne arithmétique de ses rendements passés surestimerait ce que ses clients ont réellement obtenu. Les normes de présentation des performances (GIPS) chaînent d’ailleurs les rendements géométriquement.</p>
@@ -224,7 +224,7 @@
       </details>
     </li>
     <li class="advanced">
-      <p lang="fr">Dans le modèle de la section 8, avec \(\mu = 7\,\%\), à partir de quelle volatilité \(\sigma\) la médiane de \(W_n\) diminue-t-elle avec l’horizon&nbsp;? Vérifiez avec la figure, puis en modifiant le code de la simulation.</p>
+      <p lang="fr">Dans le modèle de la section 8, avec \(\mu = 7\,\%\), à partir de quelle volatilité \(\sigma\) la médiane de \(W_n\) diminue-t-elle avec l’horizon? Vérifiez avec la figure, puis en modifiant le code de la simulation.</p>
       <p lang="en">In the model of section 8, with \(\mu = 7\,\%\), from which volatility \(\sigma\) does the median of \(W_n\) decrease with the horizon? Check with the figure, then by changing the code of the simulation.</p>
       <details><summary><span lang="fr">Solution</span><span lang="en">Solution</span></summary>
         <p lang="fr">La médiane \(e^{nm}\) diminue si \(m = \ln(1{,}07) - \sigma^2/2 < 0\), soit \(\sigma > \sqrt{2 \ln 1{,}07} \approx 36{,}8\,\%\).</p>

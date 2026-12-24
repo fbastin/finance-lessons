@@ -14,7 +14,7 @@
   --serif: "Source Serif 4", "Source Serif Pro", Charter, "Iowan Old Style", Georgia, serif;
   --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace;
-  --tk-kw: #a626a4; --tk-str: #50a14f; --tk-num: #986801; --tk-fn: #4078f2; --tk-com: #8a8f98;
+  --tk-kw: #a626a4; --tk-str: #35772f; --tk-num: #986801; --tk-fn: #4078f2; --tk-com: #686e78;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
