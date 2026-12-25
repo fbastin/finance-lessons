@@ -17,6 +17,10 @@ school to graduate school and is shown for each section.
    (`lessons/02-order-book/`): the limit order book, price levels and depth, price-time priority, the cost of a market
    order (half-spread and depth), market against limit orders, a simulated market of random orders, and the probability of the next
    price move given the two best queues.
+3. **Compound interest / Les intérêts composés**
+   (`lessons/03-compound-interest/`): simple and compound interest, doubling time and the rule
+   of 72, nominal and effective rates, continuous compounding and the force of interest, present
+   value and annuities, Canadian mortgage payments, real rates, and rates that vary over time.
 
 ## Running the code
 

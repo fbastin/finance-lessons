@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les intérêts composés · Finance mathématique</title>
+<meta name="description" content="Intérêt simple et intérêt composé, temps de doublement et règle de 72, taux nominal et taux effectif, composition continue, valeur actuelle, prêts hypothécaires, taux réel : une mini-leçon avec du code à exécuter. / Simple and compound interest, doubling time and the rule of 72, nominal and effective rates, continuous compounding, present value, mortgages, real rates: a mini-lesson with code to run.">
+<link rel="stylesheet" href="../../shared/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/lesson.css">
+</head>
+<body data-title-fr="Les intérêts composés · Finance mathématique" data-title-en="Compound interest · Mathematical finance">
+<script src="../../shared/lang.js"></script>
+
+<header class="top">
+  <a class="back" href="../../index.html"><span lang="fr">← Finance mathématique</span><span lang="en">← Mathematical finance</span></a>
+  <button type="button" class="lang-toggle" hidden></button>
+</header>
+
+<main class="lesson">
+
+<header class="lesson-head">
+  <p class="kicker"><span lang="fr">Leçon 3</span><span lang="en">Lesson 3</span></p>
+  <h1><span lang="fr">Les intérêts composés</span><span lang="en">Compound interest</span></h1>
+  <p class="levels">
+    <span class="level level-1" lang="fr">Secondaire et cégep : sections 1 à 8</span>
+    <span class="level level-1" lang="en">High school and college: sections 1 to 8</span>
+    <span class="level level-3" lang="fr">Université : section 9 et exercices 4 et 5</span>
+    <span class="level level-3" lang="en">University: section 9 and exercises 4 and 5</span>
+  </p>
+</header>
+
+<section id="question">
+  <h2><span lang="fr">1. La question</span><span lang="en">1. The question</span></h2>
+  <blockquote>
+    <p lang="fr">Deux banques offrent 6&nbsp;% par année. Je place 10&nbsp;000&nbsp;$ dans chacune et je n’y touche plus pendant 30 ans. À la fin, j’ai 57&nbsp;434,91&nbsp;$ dans la première et 60&nbsp;225,75&nbsp;$ dans la seconde. Laquelle s’est trompée?</p>
+    <p lang="en">Two banks offer 6% a year. I put $10,000 in each and leave it alone for 30 years. At the end, I have $57,434.91 in the first and $60,225.75 in the second. Which one got it wrong?</p>
+  </blockquote>
+  <p lang="fr">Aucune. La première ajoute les intérêts au compte une fois par année, la seconde chaque mois. Dans les deux cas, les intérêts déjà gagnés rapportent à leur tour des intérêts : c’est l’<b>intérêt composé</b>. Mais « 6&nbsp;% par année » ne dit pas à quelle fréquence on compose, et cette fréquence vaut ici 2790,84&nbsp;$. Si les intérêts avaient été retirés chaque année au lieu d’être réinvestis, les 30 ans n’auraient rapporté que 18&nbsp;000&nbsp;$.</p>
+  <p lang="en">Neither. The first adds the interest to the account once a year, the second every month. In both cases, the interest already earned earns interest in turn: this is <b>compound interest</b>. But “6% a year” does not say how often interest is compounded, and here how often is worth $2,790.84. Had the interest been withdrawn every year instead of reinvested, the 30 years would have brought only $18,000.</p>
+</section>
+
+<section id="compound">
+  <h2><span lang="fr">2. Les intérêts rapportent des intérêts</span><span lang="en">2. Interest earns interest</span></h2>
+  <p lang="fr">Un capital \(P\) placé au taux annuel \(i\) rapporte \(iP\) la première année. Avec l’<b>intérêt simple</b>, les intérêts sont retirés à mesure : le capital reste \(P\), chaque année rapporte le même montant \(iP\), et après \(t\) ans on a</p>
+  <p lang="en">A capital \(P\) invested at the yearly rate \(i\) earns \(iP\) in the first year. With <b>simple interest</b>, the interest is taken out as it comes: the capital stays \(P\), every year earns the same amount \(iP\), and after \(t\) years one has</p>
+  \[ S_t = P\,(1 + i\,t) . \]
+  <p lang="fr">Avec l’<b>intérêt composé</b>, les intérêts s’ajoutent au capital à la fin de chaque année et rapportent à leur tour l’année suivante. Le capital est multiplié par \(1 + i\) chaque année :</p>
+  <p lang="en">With <b>compound interest</b>, the interest is added to the capital at the end of every year and earns interest in turn the next year. The capital is multiplied by \(1 + i\) every year:</p>
+  \[ C_t = P\,(1 + i)^t . \]
+  <p lang="fr">Avec 10&nbsp;000&nbsp;$ à 6&nbsp;%, la première année rapporte 600&nbsp;$. La deuxième rapporte 6&nbsp;% de 10&nbsp;600&nbsp;$, soit 636&nbsp;$, et la troisième 674,16&nbsp;$ : chaque année rapporte 6&nbsp;% de plus que la précédente. L’intérêt simple suit une suite arithmétique, une droite ; l’intérêt composé suit une suite géométrique. L’écart est minime au début, puis il grandit de plus en plus vite. Après 30 ans, le placement de la première banque a rapporté 47&nbsp;434,91&nbsp;$ d’intérêts : les 18&nbsp;000&nbsp;$ de l’intérêt simple, et 29&nbsp;434,91&nbsp;$ d’intérêts sur les intérêts, plus que l’intérêt simple lui-même.</p>
+  <p lang="en">With $10,000 at 6%, the first year earns $600. The second earns 6% of $10,600, that is $636, and the third $674.16: each year earns 6% more than the one before. Simple interest follows an arithmetic sequence, a straight line; compound interest follows a geometric sequence. The gap is tiny at first, then it grows faster and faster. After 30 years, the first bank’s investment has earned $47,434.91 of interest: the $18,000 of simple interest, and $29,434.91 of interest on interest, more than the simple interest itself.</p>
+  <figure class="fig" data-fig="growth">
+    <div class="fig-body"></div>
+    <figcaption>
+      <span lang="fr">10&nbsp;000&nbsp;$ placés au taux \(i\). La droite pointillée suit l’intérêt simple, la courbe pleine l’intérêt composé. L’écart entre les deux, les intérêts sur les intérêts, grandit avec le taux et plus encore avec la durée.</span>
+      <span lang="en">$10,000 invested at the rate \(i\). The dotted line follows simple interest, the solid curve compound interest. The gap between them, the interest on interest, grows with the rate and even more with the length.</span>
+    </figcaption>
+  </figure>
+  <p lang="fr">Le code ci-dessous refait ce calcul avec les fonctions de la leçon (le fichier <a href="interest.mjs" target="_blank"><code>interest.mjs</code></a>). Changez le taux ou le capital et exécutez-le de nouveau.</p>
+  <p lang="en">The code below does this computation with the lesson’s functions (the file <a href="interest.mjs" target="_blank"><code>interest.mjs</code></a>). Change the rate or the capital and run it again.</p>
+  <div class="runnable" data-src="examples/growth"></div>
+</section>
+
+<section id="doubling">
+  <h2><span lang="fr">3. Le temps de doublement</span><span lang="en">3. The doubling time</span></h2>
+  <p lang="fr">Le capital double quand \((1 + i)^T = 2\), c’est-à-dire après</p>
+  <p lang="en">The capital doubles when \((1 + i)^T = 2\), that is after</p>
+  \[ T = \frac{\ln 2}{\ln(1 + i)} \]
+  <p lang="fr">années. À 6&nbsp;%, \(T = 11{,}90\) ans. Ce temps ne dépend pas du capital : 10&nbsp;000&nbsp;$ deviennent 20&nbsp;000&nbsp;$ en 11,9 ans, puis 40&nbsp;000&nbsp;$ en 11,9 ans de plus. La <b>règle de 72</b> en donne une approximation de tête : on divise 72 par le taux en pourcentage.</p>
+  <p lang="en">years. At 6%, \(T = 11.90\) years. This time does not depend on the capital: $10,000 becomes $20,000 in 11.9 years, then $40,000 in 11.9 more years. The <b>rule of 72</b> gives an approximation in one’s head: divide 72 by the rate in percent.</p>
+  <table class="plain">
+    <thead><tr>
+      <th><span lang="fr">Taux</span><span lang="en">Rate</span></th>
+      <th>2&nbsp;%</th><th>4&nbsp;%</th><th>6&nbsp;%</th><th>8&nbsp;%</th><th>10&nbsp;%</th><th>12&nbsp;%</th><th>18&nbsp;%</th><th>24&nbsp;%</th>
+    </tr></thead>
+    <tbody>
+      <tr><th><span lang="fr">\(T\) exact (ans)</span><span lang="en">exact \(T\) (years)</span></th>
+        <td><span lang="fr">35,00</span><span lang="en">35.00</span></td><td><span lang="fr">17,67</span><span lang="en">17.67</span></td><td><span lang="fr">11,90</span><span lang="en">11.90</span></td><td><span lang="fr">9,01</span><span lang="en">9.01</span></td><td><span lang="fr">7,27</span><span lang="en">7.27</span></td><td><span lang="fr">6,12</span><span lang="en">6.12</span></td><td><span lang="fr">4,19</span><span lang="en">4.19</span></td><td><span lang="fr">3,22</span><span lang="en">3.22</span></td></tr>
+      <tr><th><span lang="fr">règle de 72</span><span lang="en">rule of 72</span></th>
+        <td>36</td><td>18</td><td>12</td><td>9</td><td><span lang="fr">7,2</span><span lang="en">7.2</span></td><td>6</td><td>4</td><td>3</td></tr>
+    </tbody>
+  </table>
+  <p lang="fr">La règle est exacte vers 7,85&nbsp;% et reste bonne de 4 à 12&nbsp;%. Le nombre 72 vient du développement \(\ln(1 + i) \approx i - i^2/2\), qui donne</p>
+  <p lang="en">The rule is exact near 7.85% and stays good from 4 to 12%. The number 72 comes from the expansion \(\ln(1 + i) \approx i - i^2/2\), which gives</p>
+  \[ T \approx \frac{\ln 2}{i}\Bigl(1 + \frac{i}{2}\Bigr) = \frac{69{,}3}{100\,i} + 0{,}35 . \]
+  <p lang="fr">Autour de 8&nbsp;%, \(69{,}3/8 + 0{,}35 \approx 9{,}0 = 72/8\). Et 72 se divise par 2, 3, 4, 6, 8, 9 et 12, ce qui facilite le calcul mental.</p>
+  <p lang="en">Near 8%, \(69.3/8 + 0.35 \approx 9.0 = 72/8\). And 72 is divisible by 2, 3, 4, 6, 8, 9 and 12, which makes mental arithmetic easy.</p>
+  <p lang="fr">La règle se lit dans les deux sens. À 7&nbsp;%, un placement double environ tous les 10 ans : en 40 ans, il est multiplié par près de 16 (exactement \(1{,}07^{40} \approx 14{,}97\)). Une dette qui croît de 20&nbsp;% par année double en moins de 4 ans.</p>
+  <p lang="en">The rule works both ways. At 7%, an investment doubles about every 10 years: in 40 years, it is multiplied by nearly 16 (exactly \(1.07^{40} \approx 14.97\)). A debt that grows by 20% a year doubles in less than 4 years.</p>
+</section>
+
+<section id="effective">
+  <h2><span lang="fr">4. Taux nominal, taux effectif</span><span lang="en">4. Nominal and effective rates</span></h2>
+  <p lang="fr">Revenons aux deux banques. La seconde verse \(6\,\%/12 = 0{,}5\,\%\) chaque mois. Le capital est multiplié par 1,005 chaque mois, donc par \(1{,}005^{12} = 1{,}061678\) en un an : c’est comme 6,1678&nbsp;% composé une fois par année. En 30 ans, \(10\,000 \times 1{,}005^{360} = 60\,225{,}75\ \$\). Voilà la différence.</p>
+  <p lang="en">Back to the two banks. The second pays \(6\%/12 = 0.5\%\) every month. The capital is multiplied by 1.005 every month, so by \(1.005^{12} = 1.061678\) in a year: the same as 6.1678% compounded once a year. In 30 years, \(10{,}000 \times 1.005^{360} = \$60{,}225.75\). That is the difference.</p>
+  <p lang="fr">Le taux annoncé, 6&nbsp;%, est un <b>taux nominal</b> annuel \(j\), composé \(m\) fois par année : chaque période rapporte \(j/m\). Le <b>taux effectif</b> annuel \(i\) est celui qui, composé une seule fois par année, donne la même croissance :</p>
+  <p lang="en">The advertised rate, 6%, is a <b>nominal</b> yearly rate \(j\), compounded \(m\) times a year: each period earns \(j/m\). The <b>effective</b> yearly rate \(i\) is the one that gives the same growth when compounded only once a year:</p>
+  \[ 1 + i = \Bigl(1 + \frac{j}{m}\Bigr)^{m} . \]
+  <p lang="fr">Seul le taux effectif permet de comparer deux offres : c’est ce qu’un dollar rapporte vraiment en un an. Plus on compose souvent, plus il est élevé, mais il ne grandit pas sans limite.</p>
+  <p lang="en">Only the effective rate makes two offers comparable: it is what a dollar really earns in a year. The more often interest is compounded, the higher it is, but it does not grow without bound.</p>
+  <figure class="fig" data-fig="frequency">
+    <div class="fig-body"></div>
+    <figcaption>
+      <span lang="fr">Le taux effectif d’un même taux nominal \(j\), selon le nombre \(m\) de compositions par année. La courbe monte vite jusqu’à \(m = 12\) environ, puis se colle à la limite de la composition continue (section 5).</span>
+      <span lang="en">The effective rate of one nominal rate \(j\), by the number \(m\) of compoundings a year. The curve rises fast up to about \(m = 12\), then hugs the limit of continuous compounding (section 5).</span>
+    </figcaption>
+  </figure>
+  <p lang="fr">Un taux de 1,5&nbsp;% par mois n’est donc pas 18&nbsp;% par année : 18&nbsp;% est le taux nominal, et le taux effectif vaut \(1{,}015^{12} - 1 = 19{,}56\,\%\). Une dette à 19,99&nbsp;% composée chaque mois coûte 21,93&nbsp;% par année si on ne la rembourse pas. Au Canada, la Loi sur l’intérêt (article 4) exige qu’un contrat qui fixe un taux par jour, par semaine ou par mois énonce aussi le taux annuel auquel il équivaut ; sinon, l’intérêt exigible est limité à 5&nbsp;% par année. Les prêts hypothécaires suivent une autre règle (section 7).</p>
+  <p lang="en">A rate of 1.5% a month is therefore not 18% a year: 18% is the nominal rate, and the effective rate is \(1.015^{12} - 1 = 19.56\%\). A debt at 19.99% compounded monthly costs 21.93% a year if it is not paid back. In Canada, the Interest Act (section 4) requires a contract that sets a rate per day, week or month to also state the yearly rate it is equivalent to; otherwise, the interest that can be charged is capped at 5% a year. Mortgages follow another rule (section 7).</p>
+  <p lang="fr">Inversement, si \(i\) est le taux effectif annuel, le taux équivalent d’une période qui revient \(k\) fois par année est \((1 + i)^{1/k} - 1\).</p>
+  <p lang="en">Conversely, if \(i\) is the effective yearly rate, the equivalent rate of a period that comes \(k\) times a year is \((1 + i)^{1/k} - 1\).</p>
+</section>
+
+<section id="continuous">
+  <h2><span lang="fr">5. La composition continue et le nombre \(e\)</span><span lang="en">5. Continuous compounding and the number \(e\)</span></h2>
+  <p lang="fr">Que se passe-t-il si l’on compose chaque jour, chaque heure, chaque seconde? Prenons \(j = 100\,\%\) pour voir les chiffres : \((1 + 1/m)^m\) vaut 2 pour \(m = 1\), 2,25 pour \(m = 2\), 2,4414 pour \(m = 4\), 2,6130 pour \(m = 12\) et 2,7146 pour \(m = 365\). La suite croît, de moins en moins vite, vers \(e = 2{,}71828\ldots\) C’est en étudiant ce problème d’intérêts composés que Jacques Bernoulli a introduit ce nombre, en 1683. Plus généralement,</p>
+  <p lang="en">What happens if interest is compounded every day, every hour, every second? Take \(j = 100\%\) to see the numbers: \((1 + 1/m)^m\) is 2 for \(m = 1\), 2.25 for \(m = 2\), 2.4414 for \(m = 4\), 2.6130 for \(m = 12\) and 2.7146 for \(m = 365\). The sequence grows, more and more slowly, toward \(e = 2.71828\ldots\) Jacob Bernoulli introduced this number in 1683 while studying this very problem of compound interest. More generally,</p>
+  \[ \lim_{m \to \infty} \Bigl(1 + \frac{j}{m}\Bigr)^{m} = e^{j} . \]
+  <p lang="fr">À 6&nbsp;%, la <b>composition continue</b> donne un taux effectif de \(e^{0{,}06} - 1 = 6{,}1837\,\%\), à peine plus que la composition quotidienne (6,1831&nbsp;%). Inversement, un taux effectif \(i\) correspond au taux continu \(\delta = \ln(1 + i)\), la <b>force d’intérêt</b>, et le capital vaut \(C_t = P\,e^{\delta t}\) à tout instant \(t\). À 6&nbsp;% effectif, \(\delta = 5{,}827\,\%\). Les taux continus s’additionnent : \(\delta_1\) la première année et \(\delta_2\) la deuxième donnent \(e^{\delta_1 + \delta_2}\). Ce sont les log-rendements de la <a href="../01-means/">leçon 1</a>. Le temps de doublement devient exactement \(\ln 2/\delta\), soit \(69{,}3/(100\,\delta)\) : la « règle de 69,3 » de la composition continue.</p>
+  <p lang="en">At 6%, <b>continuous compounding</b> gives an effective rate of \(e^{0.06} - 1 = 6.1837\%\), barely more than daily compounding (6.1831%). Conversely, an effective rate \(i\) corresponds to the continuous rate \(\delta = \ln(1 + i)\), the <b>force of interest</b>, and the capital is worth \(C_t = P\,e^{\delta t}\) at any time \(t\). At 6% effective, \(\delta = 5.827\%\). Continuous rates add up: \(\delta_1\) in the first year and \(\delta_2\) in the second give \(e^{\delta_1 + \delta_2}\). These are the log returns of <a href="../01-means/">lesson 1</a>. The doubling time becomes exactly \(\ln 2/\delta\), that is \(69.3/(100\,\delta)\): the “rule of 69.3” of continuous compounding.</p>
+  <p lang="fr">Le code ci-dessous calcule la suite \((1 + 1/m)^m\). Sa seconde partie montre un piège. Calculée telle quelle, la formule \((1 + j/m)^m\) se trompe quand \(m\) est très grand : avec \(m = 10^{12}\), elle donne 6,1786&nbsp;% au lieu de 6,1837&nbsp;% ; avec \(m = 10^{15}\), elle donne 0. En effet, \(j/m = 6 \times 10^{-17}\) est plus petit que la moitié de l’écart entre 1 et le nombre à virgule flottante suivant (\(2{,}2 \times 10^{-16}\)), et \(1 + j/m\) s’arrondit à 1. Les fonctions de la leçon calculent plutôt \(\exp\bigl(m \cdot \mathrm{log1p}(j/m)\bigr)\), où <code>Math.log1p(x)</code> donne \(\ln(1 + x)\) sans former \(1 + x\).</p>
+  <p lang="en">The code below computes the sequence \((1 + 1/m)^m\). Its second part shows a trap. Computed as written, the formula \((1 + j/m)^m\) goes wrong when \(m\) is very large: with \(m = 10^{12}\), it gives 6.1786% instead of 6.1837%; with \(m = 10^{15}\), it gives 0. Indeed, \(j/m = 6 \times 10^{-17}\) is smaller than half the gap between 1 and the next floating-point number (\(2.2 \times 10^{-16}\)), and \(1 + j/m\) rounds to 1. The lesson’s functions compute \(\exp\bigl(m \cdot \mathrm{log1p}(j/m)\bigr)\) instead, where <code>Math.log1p(x)</code> gives \(\ln(1 + x)\) without forming \(1 + x\).</p>
+  <div class="runnable" data-src="examples/limit"></div>
+</section>
+
+<section id="present">
+  <h2><span lang="fr">6. Ramener une somme au présent</span><span lang="en">6. Bringing an amount back to the present</span></h2>
+  <p lang="fr">L’intérêt composé se lit aussi à l’envers. Si 1&nbsp;$ placé aujourd’hui devient \((1 + i)^t\) dollars dans \(t\) ans, une somme \(W\) payable dans \(t\) ans vaut aujourd’hui</p>
+  <p lang="en">Compound interest also reads backward. If $1 invested today becomes \((1 + i)^t\) dollars in \(t\) years, an amount \(W\) payable in \(t\) years is worth today</p>
+  \[ VA = \frac{W}{(1 + i)^t} = W\,(1 + i)^{-t} . \]
+  <p lang="fr">C’est la <b>valeur actuelle</b> de \(W\), et \(i\) s’appelle alors le taux d’actualisation. Pour avoir 20&nbsp;000&nbsp;$ dans 10 ans à 4&nbsp;%, il suffit de placer 13&nbsp;511,28&nbsp;$ aujourd’hui.</p>
+  <p lang="en">This is the <b>present value</b> of \(W\), and \(i\) is then called the discount rate. To have $20,000 in 10 years at 4%, it is enough to invest $13,511.28 today.</p>
+  <p lang="fr">La valeur actuelle permet de comparer des sommes versées à des dates différentes. Une gagnante a le choix entre 1&nbsp;000&nbsp;000&nbsp;$ tout de suite et 50&nbsp;000&nbsp;$ par année pendant 25 ans, soit 1&nbsp;250&nbsp;000&nbsp;$ en tout. À 4&nbsp;%, la somme géométrique des 25 versements actualisés vaut</p>
+  <p lang="en">The present value makes amounts paid at different dates comparable. A winner can choose between $1,000,000 right now and $50,000 a year for 25 years, $1,250,000 in all. At 4%, the geometric sum of the 25 discounted payments is</p>
+  <div lang="fr">\[ 50\,000 \sum_{k=1}^{25} 1{,}04^{-k} = 50\,000 \times \frac{1 - 1{,}04^{-25}}{0{,}04} = 781\,104\ \$ , \]</div>
+  <div lang="en">\[ 50{,}000 \sum_{k=1}^{25} 1.04^{-k} = 50{,}000 \times \frac{1 - 1.04^{-25}}{0.04} = \$781{,}104 , \]</div>
+  <p lang="fr">et mieux vaut prendre le million. Dans l’autre sens, des dépôts \(c\) faits à la fin de chacune de \(n\) périodes s’accumulent en</p>
+  <p lang="en">and the million is the better choice. The other way, deposits \(c\) made at the end of each of \(n\) periods add up to</p>
+  \[ c \, \frac{(1 + i)^n - 1}{i} . \]
+  <p lang="fr">Avec 200&nbsp;$ par mois à 0,5&nbsp;% par mois (6&nbsp;% composé mensuellement), 40 ans de dépôts, 96&nbsp;000&nbsp;$ en tout, deviennent 398&nbsp;298,15&nbsp;$. Sur 30 ans, 72&nbsp;000&nbsp;$ de dépôts deviennent 200&nbsp;903,01&nbsp;$. Commencer dix ans plus tôt ajoute un tiers aux dépôts, mais double presque le résultat : les premiers dépôts sont ceux qui composent le plus longtemps.</p>
+  <p lang="en">With $200 a month at 0.5% a month (6% compounded monthly), 40 years of deposits, $96,000 in all, become $398,298.15. Over 30 years, $72,000 of deposits become $200,903.01. Starting ten years earlier adds a third to the deposits, but nearly doubles the result: the first deposits are the ones that compound the longest.</p>
+  <div class="runnable" data-src="examples/savings"></div>
+</section>
+
+<section id="loan">
+  <h2><span lang="fr">7. Rembourser un prêt</span><span lang="en">7. Paying back a loan</span></h2>
+  <p lang="fr">Un prêt se rembourse par versements égaux. Chaque versement paie d’abord l’intérêt de la période sur le solde, et le reste réduit le solde. Le versement \(c\) est celui dont les \(n\) versements ont pour valeur actuelle le montant emprunté \(P\) :</p>
+  <p lang="en">A loan is paid back in equal payments. Each payment first pays the interest of the period on the balance, and the rest reduces the balance. The payment \(c\) is the one whose \(n\) payments have the amount borrowed \(P\) as their present value:</p>
+  \[ P = c \, \frac{1 - (1 + i)^{-n}}{i} \quad\Longleftrightarrow\quad c = \frac{P\,i}{1 - (1 + i)^{-n}} , \]
+  <p lang="fr">où \(i\) est le taux d’une période, ici un mois.</p>
+  <p lang="en">where \(i\) is the rate of one period, here a month.</p>
+  <p lang="fr"><b>Le taux d’un prêt hypothécaire au Canada.</b> La Loi sur l’intérêt (article 6) exige que l’acte d’un prêt hypothécaire dont les versements confondent capital et intérêts énonce le taux « calculé annuellement ou semestriellement, mais non d’avance ». Les taux fixes sont en général composés deux fois par année. Un taux de 5&nbsp;% veut alors dire 2,5&nbsp;% par semestre, et le taux mensuel équivalent est</p>
+  <p lang="en"><b>The rate of a mortgage in Canada.</b> The Interest Act (section 6) requires the deed of a mortgage whose payments blend principal and interest to state the rate “calculated yearly or half-yearly, not in advance”. Fixed rates are usually compounded twice a year. A rate of 5% then means 2.5% a half-year, and the equivalent monthly rate is</p>
+  <div lang="fr">\[ i = 1{,}025^{1/6} - 1 = 0{,}41239\,\% , \]</div>
+  <div lang="en">\[ i = 1.025^{1/6} - 1 = 0.41239\% , \]</div>
+  <p lang="fr">un peu moins que \(5\,\%/12 = 0{,}41667\,\%\). Pour 400&nbsp;000&nbsp;$ sur 25 ans (300 versements), \(c = 2326{,}42\ \$\). En tout, on verse 697&nbsp;925,98&nbsp;$, dont 297&nbsp;925,98&nbsp;$ d’intérêts. Le premier versement paie 1649,57&nbsp;$ d’intérêts et ne rembourse que 676,85&nbsp;$ de capital. Il faut attendre le 133<sup>e</sup> versement, après 11 ans, pour que le capital l’emporte sur les intérêts, et la moitié du prêt n’est remboursée qu’après 194 versements, plus de 16 ans. Composé chaque mois, le même taux de 5&nbsp;% coûterait 11,94&nbsp;$ de plus par mois. Allonger l’amortissement à 30 ans fait baisser le versement à 2134,76&nbsp;$, mais porte les intérêts à 368&nbsp;514,58&nbsp;$. Les montants de cette section ne sont pas arrondis au cent.</p>
+  <p lang="en">slightly less than \(5\%/12 = 0.41667\%\). For $400,000 over 25 years (300 payments), \(c = \$2{,}326.42\). In all, one pays $697,925.98, of which $297,925.98 is interest. The first payment pays $1,649.57 of interest and repays only $676.85 of principal. It takes until the 133rd payment, after 11 years, for principal to outweigh interest, and half the loan is repaid only after 194 payments, more than 16 years. Compounded monthly, the same 5% rate would cost $11.94 more a month. Stretching the amortization to 30 years brings the payment down to $2,134.76, but raises the interest to $368,514.58. The amounts in this section are not rounded to the cent.</p>
+  <figure class="fig" data-fig="loan">
+    <div class="fig-body"></div>
+    <figcaption>
+      <span lang="fr">Le remboursement d’un prêt par versements mensuels égaux. Au début, les intérêts payés montent vite et le solde baisse lentement : l’intérêt est calculé sur un gros solde. Essayez un taux de 8&nbsp;% ou un amortissement de 30 ans.</span>
+      <span lang="en">The repayment of a loan in equal monthly payments. At first, the interest paid rises fast and the balance falls slowly: interest is computed on a large balance. Try a rate of 8% or a 30-year amortization.</span>
+    </figcaption>
+  </figure>
+  <div class="runnable" data-src="examples/mortgage"></div>
+</section>
+
+<section id="real">
+  <h2><span lang="fr">8. Taux nominal, taux réel</span><span lang="en">8. Nominal and real rates</span></h2>
+  <p lang="fr">Le mot « nominal » a un second sens. Face à l’inflation, le taux nominal mesure la croissance des dollars, et le <b>taux réel</b> celle de ce que ces dollars permettent d’acheter. Si les prix montent au taux \(\pi\), le pouvoir d’achat croît au taux \(r\) donné par l’équation de Fisher :</p>
+  <p lang="en">The word “nominal” has a second meaning. Against inflation, the nominal rate measures the growth of the dollars, and the <b>real rate</b> that of what those dollars can buy. If prices rise at the rate \(\pi\), purchasing power grows at the rate \(r\) given by Fisher’s equation:</p>
+  \[ 1 + r = \frac{1 + i}{1 + \pi} , \qquad r \approx i - \pi . \]
+  <p lang="fr">Un CPG à 4&nbsp;% pendant une inflation de 3&nbsp;% rapporte un taux réel de 0,97&nbsp;% ; un compte à 2&nbsp;% fait perdre 0,97&nbsp;% de pouvoir d’achat par année. L’inflation se compose elle aussi : à 3&nbsp;% par année, les prix doublent en 23,4 ans.</p>
+  <p lang="en">A GIC at 4% during 3% inflation earns a real rate of 0.97%; an account at 2% loses 0.97% of purchasing power a year. Inflation compounds too: at 3% a year, prices double in 23.4 years.</p>
+</section>
+
+<section id="force" class="advanced">
+  <h2><span lang="fr">9. La force d’intérêt</span><span lang="en">9. The force of interest</span></h2>
+  <p lang="fr"><b>Une famille de taux pour un seul placement.</b> Fixons un taux effectif \(i\) et notons \(\delta = \ln(1 + i)\). Le taux nominal composé \(m\) fois par année qui lui équivaut est</p>
+  <p lang="en"><b>A family of rates for one investment.</b> Fix an effective rate \(i\) and write \(\delta = \ln(1 + i)\). The nominal rate compounded \(m\) times a year that is equivalent to it is</p>
+  \[ j^{(m)} = m\bigl((1 + i)^{1/m} - 1\bigr) = \frac{e^{\delta x} - 1}{x} , \qquad x = \frac{1}{m} . \]
+  <p lang="fr">C’est la pente de la corde de la fonction convexe \(x \mapsto e^{\delta x}\) entre 0 et \(x\). Pour une fonction strictement convexe, cette pente croît avec \(x\) ; elle décroît donc quand \(m\) augmente, et tend vers la dérivée en 0, \(\delta\) :</p>
+  <p lang="en">This is the slope of the chord of the convex function \(x \mapsto e^{\delta x}\) between 0 and \(x\). For a strictly convex function, this slope increases with \(x\); it therefore decreases as \(m\) grows, and tends to the derivative at 0, \(\delta\):</p>
+  \[ i = j^{(1)} > j^{(2)} > j^{(4)} > j^{(12)} > \cdots > \delta . \]
+  <p lang="fr">Pour \(i = 5\,\%\), \(j^{(12)} = 4{,}8889\,\%\) et \(\delta = 4{,}8790\,\%\). Dans l’autre sens, pour un taux nominal \(j\) fixé, \(\ln(1 + i) = m \ln(1 + j/m) = j - j^2/(2m) + j^3/(3m^2) - \cdots\) : le taux effectif de la composition discrète reste sous celui de la composition continue d’environ \(e^j j^2/(2m)\). À 6&nbsp;% composé chaque jour, l’écart est de \(5{,}2 \times 10^{-6}\), un demi-millième de point.</p>
+  <p lang="en">For \(i = 5\%\), \(j^{(12)} = 4.8889\%\) and \(\delta = 4.8790\%\). The other way, for a fixed nominal rate \(j\), \(\ln(1 + i) = m \ln(1 + j/m) = j - j^2/(2m) + j^3/(3m^2) - \cdots\): the effective rate of discrete compounding stays below that of continuous compounding by about \(e^j j^2/(2m)\). At 6% compounded daily, the gap is \(5.2 \times 10^{-6}\), half a thousandth of a point.</p>
+  <p lang="fr"><b>Un taux qui varie.</b> Si la force d’intérêt \(\delta(t)\) varie dans le temps, le capital obéit à \(C'(t) = \delta(t)\,C(t)\), d’où</p>
+  <p lang="en"><b>A rate that varies.</b> If the force of interest \(\delta(t)\) varies over time, the capital follows \(C'(t) = \delta(t)\,C(t)\), hence</p>
+  \[ C(T) = C(0) \exp\Bigl( \int_0^T \delta(t)\,dt \Bigr) , \qquad \bar\delta = \frac{1}{T} \int_0^T \delta(t)\,dt . \]
+  <p lang="fr">La force constante qui donne la même croissance est la moyenne \(\bar\delta\) : les taux continus se moyennent arithmétiquement, alors que les taux effectifs se moyennent géométriquement, comme les rendements de la leçon 1. Avec \(\delta(t) = 3\,\% + 1\,\% \times t\) pendant 5 ans, \(\int_0^5 \delta = 0{,}275\), le capital est multiplié par \(e^{0{,}275} = 1{,}3165\), et \(\bar\delta = 5{,}5\,\%\), soit un taux effectif de 5,654&nbsp;% par année. De même, 1&nbsp;$ payable à la date \(T\) vaut aujourd’hui \(\exp\bigl(-\int_0^T \delta(t)\,dt\bigr)\) : c’est le prix d’une obligation à coupon zéro quand le taux futur est connu. Quand il est aléatoire, ce prix devient une espérance, \(E^{\mathbb Q}\bigl[\exp(-\int_0^T r_t\,dt)\bigr]\) sous une probabilité dite risque-neutre : c’est le point de départ des modèles de taux d’intérêt, comme ceux de Vasicek ou de Cox, Ingersoll et Ross.</p>
+  <p lang="en">The constant force that gives the same growth is the mean \(\bar\delta\): continuous rates are averaged arithmetically, whereas effective rates are averaged geometrically, like the returns of lesson 1. With \(\delta(t) = 3\% + 1\% \times t\) for 5 years, \(\int_0^5 \delta = 0.275\), the capital is multiplied by \(e^{0.275} = 1.3165\), and \(\bar\delta = 5.5\%\), an effective rate of 5.654% a year. Likewise, $1 payable at time \(T\) is worth \(\exp\bigl(-\int_0^T \delta(t)\,dt\bigr)\) today: this is the price of a zero-coupon bond when the future rate is known. When it is random, this price becomes an expectation, \(E^{\mathbb Q}\bigl[\exp(-\int_0^T r_t\,dt)\bigr]\) under a so-called risk-neutral probability: this is where interest-rate models start, such as those of Vasicek or of Cox, Ingersoll and Ross.</p>
+  <p lang="fr">Le code ci-dessous calcule l’intégrale par la méthode de Simpson et la compare à la forme exacte. Remplacez \(\delta(t)\) par une autre fonction.</p>
+  <p lang="en">The code below computes the integral with Simpson’s rule and compares it with the closed form. Replace \(\delta(t)\) with another function.</p>
+  <div class="runnable" data-src="examples/varying"></div>
+</section>
+
+<section id="takeaways" class="takeaways">
+  <h2><span lang="fr">À retenir</span><span lang="en">Takeaways</span></h2>
+  <ul lang="fr">
+    <li>Avec l’intérêt composé, les intérêts rapportent des intérêts : \(C_t = P\,(1 + i)^t\), une croissance géométrique et non linéaire.</li>
+    <li>Le capital double en \(\ln 2/\ln(1 + i)\) années, à peu près 72 divisé par le taux en pourcentage.</li>
+    <li>Un taux nominal \(j\) composé \(m\) fois par année équivaut au taux effectif \((1 + j/m)^m - 1\). Pour comparer deux taux, on compare leurs taux effectifs.</li>
+    <li>Quand \(m \to \infty\), le taux effectif tend vers \(e^j - 1\) ; la force d’intérêt \(\delta = \ln(1 + i)\) est le taux continu équivalent.</li>
+    <li>Actualiser, c’est composer à l’envers : \(W\) dans \(t\) ans vaut \(W(1 + i)^{-t}\) aujourd’hui. Les versements d’un prêt se calculent ainsi, avec le taux de la période : au Canada, un taux hypothécaire fixe est en général composé deux fois par année.</li>
+  </ul>
+  <ul lang="en">
+    <li>With compound interest, interest earns interest: \(C_t = P\,(1 + i)^t\), geometric growth rather than linear.</li>
+    <li>The capital doubles in \(\ln 2/\ln(1 + i)\) years, roughly 72 divided by the rate in percent.</li>
+    <li>A nominal rate \(j\) compounded \(m\) times a year is equivalent to the effective rate \((1 + j/m)^m - 1\). To compare two rates, compare their effective rates.</li>
+    <li>As \(m \to \infty\), the effective rate tends to \(e^j - 1\); the force of interest \(\delta = \ln(1 + i)\) is the equivalent continuous rate.</li>
+    <li>Discounting is compounding backward: \(W\) in \(t\) years is worth \(W(1 + i)^{-t}\) today. Loan payments are computed this way, with the rate of the period: in Canada, a fixed mortgage rate is usually compounded twice a year.</li>
+  </ul>
+</section>
+
+<section id="exercises">
+  <h2><span lang="fr">Exercices</span><span lang="en">Exercises</span></h2>
+  <ol class="exercises">
+    <li>
+      <p lang="fr">On place 5000&nbsp;$ à 4&nbsp;% par année pendant 10 ans. Que devient ce placement avec l’intérêt composé? Avec l’intérêt simple?</p>
+      <p lang="en">$5,000 is invested at 4% a year for 10 years. What does it become with compound interest? With simple interest?</p>
+      <details><summary><span lang="fr">Solution</span><span lang="en">Solution</span></summary>
+        <p lang="fr">\(5000 \times 1{,}04^{10} = 7401{,}22\ \$\) avec l’intérêt composé, \(5000 \times (1 + 0{,}4) = 7000\ \$\) avec l’intérêt simple. Les 401,22&nbsp;$ d’écart sont les intérêts sur les intérêts.</p>
+        <p lang="en">\(5{,}000 \times 1.04^{10} = \$7{,}401.22\) with compound interest, \(5{,}000 \times (1 + 0.4) = \$7{,}000\) with simple interest. The $401.22 gap is the interest on interest.</p>
+      </details>
+    </li>
+    <li>
+      <p lang="fr">Une carte de magasin facture 2&nbsp;% par mois. Quels sont le taux nominal annuel et le taux effectif annuel? En combien de temps une dette impayée double-t-elle?</p>
+      <p lang="en">A store card charges 2% a month. What are the nominal yearly rate and the effective yearly rate? How long does it take for an unpaid debt to double?</p>
+      <details><summary><span lang="fr">Solution</span><span lang="en">Solution</span></summary>
+        <p lang="fr">Le taux nominal est de 24&nbsp;%, le taux effectif de \(1{,}02^{12} - 1 = 26{,}82\,\%\). La dette double en \(\ln 2/\ln 1{,}02 = 35{,}0\) mois ; la règle de 72 donne \(72/2 = 36\) mois.</p>
+        <p lang="en">The nominal rate is 24%, the effective rate \(1.02^{12} - 1 = 26.82\%\). The debt doubles in \(\ln 2/\ln 1.02 = 35.0\) months; the rule of 72 gives \(72/2 = 36\) months.</p>
+      </details>
+    </li>
+    <li>
+      <p lang="fr">Un prêt hypothécaire de 300&nbsp;000&nbsp;$ porte un taux fixe de 6&nbsp;%, composé semestriellement, sur 25 ans. Calculez le taux mensuel et le versement mensuel. Combien coûterait l’erreur qui consiste à prendre \(6\,\%/12\) comme taux mensuel?</p>
+      <p lang="en">A $300,000 mortgage carries a fixed rate of 6%, compounded half-yearly, over 25 years. Compute the monthly rate and the monthly payment. How much would the mistake of taking \(6\%/12\) as the monthly rate cost?</p>
+      <details><summary><span lang="fr">Solution</span><span lang="en">Solution</span></summary>
+        <p lang="fr">\(i = 1{,}03^{1/6} - 1 = 0{,}49386\,\%\) et \(c = 300\,000 \times i/(1 - 1{,}03^{-50}) = 1919{,}42\ \$\), car 300 mois font 50 semestres. Avec 0,5&nbsp;% par mois, on trouverait 1932,90&nbsp;$, soit 13,48&nbsp;$ de trop chaque mois.</p>
+        <p lang="en">\(i = 1.03^{1/6} - 1 = 0.49386\%\) and \(c = 300{,}000 \times i/(1 - 1.03^{-50}) = \$1{,}919.42\), since 300 months are 50 half-years. With 0.5% a month, one would get $1,932.90, $13.48 too much every month.</p>
+      </details>
+    </li>
+    <li class="advanced">
+      <p lang="fr">Montrez que le temps de doublement vérifie \(T(i) = \ln 2/i + \ln 2/2 + O(i)\) quand \(i \to 0\). Comparez la règle qui en découle, \(T \approx 69{,}3/(100\,i) + 0{,}35\), à la règle de 72 pour \(i = 2\,\%\) et \(i = 18\,\%\).</p>
+      <p lang="en">Show that the doubling time satisfies \(T(i) = \ln 2/i + \ln 2/2 + O(i)\) as \(i \to 0\). Compare the rule that follows, \(T \approx 69.3/(100\,i) + 0.35\), with the rule of 72 for \(i = 2\%\) and \(i = 18\%\).</p>
+      <details><summary><span lang="fr">Solution</span><span lang="en">Solution</span></summary>
+        <p lang="fr">\(\ln(1 + i) = i\,(1 - i/2 + O(i^2))\), donc \(1/\ln(1 + i) = (1/i)(1 + i/2 + O(i^2))\) et \(T = \ln 2/i + \ln 2/2 + O(i)\). À 2&nbsp;%, la règle donne 35,00 ans (valeur exacte 35,00, règle de 72 : 36) ; à 18&nbsp;%, 4,20 ans (valeur exacte 4,19, règle de 72 : 4).</p>
+        <p lang="en">\(\ln(1 + i) = i\,(1 - i/2 + O(i^2))\), so \(1/\ln(1 + i) = (1/i)(1 + i/2 + O(i^2))\) and \(T = \ln 2/i + \ln 2/2 + O(i)\). At 2%, the rule gives 35.00 years (exact value 35.00, rule of 72: 36); at 18%, 4.20 years (exact value 4.19, rule of 72: 4).</p>
+      </details>
+    </li>
+    <li class="advanced">
+      <p lang="fr">La force d’intérêt des 5 prochaines années sera \(\delta(t) = 5\,\% - 1\,\% \times t\). Combien valent aujourd’hui 1000&nbsp;$ payables dans 5 ans? Quel taux effectif annuel constant donnerait la même valeur?</p>
+      <p lang="en">The force of interest over the next 5 years will be \(\delta(t) = 5\% - 1\% \times t\). What is $1,000 payable in 5 years worth today? What constant effective yearly rate would give the same value?</p>
+      <details><summary><span lang="fr">Solution</span><span lang="en">Solution</span></summary>
+        <p lang="fr">\(\int_0^5 \delta = 0{,}25 - 0{,}125 = 0{,}125\), donc la valeur actuelle est \(1000\,e^{-0{,}125} = 882{,}50\ \$\). La force moyenne est \(\bar\delta = 2{,}5\,\%\), soit un taux effectif de \(e^{0{,}025} - 1 = 2{,}53\,\%\).</p>
+        <p lang="en">\(\int_0^5 \delta = 0.25 - 0.125 = 0.125\), so the present value is \(1{,}000\,e^{-0.125} = \$882.50\). The mean force is \(\bar\delta = 2.5\%\), an effective rate of \(e^{0.025} - 1 = 2.53\%\).</p>
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section id="code">
+  <h2><span lang="fr">Le code de la leçon</span><span lang="en">The code of the lesson</span></h2>
+  <p lang="fr">Tout le code de cette page est dans le dépôt <a href="https://github.com/fbastin/finance-lessons">finance-lessons</a> : les fonctions dans <a href="interest.mjs" target="_blank"><code>lessons/03-compound-interest/interest.mjs</code></a>, les exemples dans <code>lessons/03-compound-interest/examples/</code>, et les tests, qui vérifient chaque nombre de la page, dans <a href="interest.test.mjs" target="_blank"><code>interest.test.mjs</code></a>. Avec Node.js 20 ou plus récent, <code>npm test</code> lance tous les tests, et <code>node lessons/03-compound-interest/examples/mortgage.fr.mjs</code> exécute un exemple.</p>
+  <p lang="en">All the code of this page is in the <a href="https://github.com/fbastin/finance-lessons">finance-lessons</a> repository: the functions in <a href="interest.mjs" target="_blank"><code>lessons/03-compound-interest/interest.mjs</code></a>, the examples in <code>lessons/03-compound-interest/examples/</code>, and the tests, which check every number of the page, in <a href="interest.test.mjs" target="_blank"><code>interest.test.mjs</code></a>. With Node.js 20 or later, <code>npm test</code> runs all the tests, and <code>node lessons/03-compound-interest/examples/mortgage.en.mjs</code> runs an example.</p>
+</section>
+
+<section id="references">
+  <h2><span lang="fr">Pour aller plus loin</span><span lang="en">Further reading</span></h2>
+  <ul class="refs">
+    <li>S. G. Kellison, <i>The Theory of Interest</i>, 3<sup>e</sup> éd. / 3rd ed., McGraw-Hill/Irwin, 2009.</li>
+    <li>D. G. Luenberger, <i>Investment Science</i>, 2<sup>e</sup> éd. / 2nd ed., Oxford University Press, 2013, <span lang="fr">chapitres 2 et 3</span><span lang="en">chapters 2 and 3</span>.</li>
+    <li>E. Maor, <i>e: The Story of a Number</i>, Princeton University Press, 1994.</li>
+    <li>J. C. Hull, <i>Options, Futures, and Other Derivatives</i>, Pearson, <span lang="fr">chapitre « Interest Rates »</span><span lang="en">chapter “Interest Rates”</span>.</li>
+    <li><span lang="fr"><a href="https://laws-lois.justice.gc.ca/fra/lois/I-15/">Loi sur l’intérêt</a>, L.R.C. 1985, ch. I-15, articles 4 et 6.</span><span lang="en"><a href="https://laws-lois.justice.gc.ca/eng/acts/I-15/">Interest Act</a>, R.S.C. 1985, c. I-15, sections 4 and 6.</span></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="bottom">
+  <a href="../../index.html"><span lang="fr">Toutes les leçons</span><span lang="en">All the lessons</span></a>
+</footer>
+
+<script src="../../shared/vendor/katex/katex.min.js"></script>
+<script src="../../shared/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="../../shared/vendor/codemirror.min.js"></script>
+<script type="module" src="figures.mjs"></script>
+</body>
+</html>
