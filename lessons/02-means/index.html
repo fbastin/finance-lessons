@@ -33,10 +33,10 @@
   <h2><span lang="fr">1. La question</span><span lang="en">1. The question</span></h2>
   <blockquote>
     <p lang="fr">Un fonds gagne 50&nbsp;% la première année et perd 50&nbsp;% la deuxième. Son rendement moyen est de 0&nbsp;%, et pourtant les 1000&nbsp;$ placés au départ n’en valent plus que 750. Où sont passés les 250&nbsp;$?</p>
-    <p lang="en">A fund gains 50 % in its first year and loses 50 % in its second. Its average return is 0 %, and yet the $1000 invested at the start is now worth $750. Where did the $250 go?</p>
+    <p lang="en">A fund gains 50% in its first year and loses 50% in its second. Its average return is 0%, and yet the $1,000 invested at the start is now worth $750. Where did the $250 go?</p>
   </blockquote>
   <p lang="fr">Rien n’a disparu : la moyenne de 0&nbsp;% répond à une autre question que celle qu’on lui pose. Il existe deux façons de faire la moyenne des rendements, qui mesurent deux choses différentes, et les confondre est l’une des erreurs les plus fréquentes en finance.</p>
-  <p lang="en">Nothing has gone missing: the 0 % average answers another question than the one being asked. There are two ways of averaging returns, which measure two different things, and mixing them up is one of the most common mistakes in finance.</p>
+  <p lang="en">Nothing has gone missing: the 0% average answers another question than the one being asked. There are two ways of averaging returns, which measure two different things, and mixing them up is one of the most common mistakes in finance.</p>
 </section>
 
 <section id="returns">
@@ -45,10 +45,10 @@
   <p lang="en">Write \(P_t\) for the price of an investment at the end of period \(t\) (a year, a month, a day) and \(D_t\) for what it paid during the period (dividends, interest). The <b>simple return</b> of the period is</p>
   \[ R_t = \frac{P_t + D_t}{P_{t-1}} - 1 . \]
   <p lang="fr">Dans la suite, on suppose les versements réinvestis, et on écrit simplement \(R_t = P_t / P_{t-1} - 1\). Un rendement de \(+50\,\%\) s’écrit \(R_t = 0{,}5\), une perte de \(50\,\%\), \(R_t = -0{,}5\). Le nombre \(1 + R_t\), le <b>rendement brut</b>, est le facteur par lequel la richesse est multipliée pendant la période. Partant d’une richesse \(W_0\), on a donc après \(n\) périodes</p>
-  <p lang="en">From now on, payments are assumed to be reinvested, and we simply write \(R_t = P_t / P_{t-1} - 1\). A return of \(+50\,\%\) is written \(R_t = 0.5\), a loss of \(50\,\%\) is \(R_t = -0.5\). The number \(1 + R_t\), the <b>gross return</b>, is the factor by which wealth is multiplied during the period. Starting from wealth \(W_0\), after \(n\) periods we therefore have</p>
+  <p lang="en">From now on, payments are assumed to be reinvested, and we simply write \(R_t = P_t / P_{t-1} - 1\). A return of \(+50\%\) is written \(R_t = 0.5\), a loss of \(50\%\) is \(R_t = -0.5\). The number \(1 + R_t\), the <b>gross return</b>, is the factor by which wealth is multiplied during the period. Starting from wealth \(W_0\), after \(n\) periods we therefore have</p>
   \[ W_n = W_0\,(1 + R_1)(1 + R_2)\cdots(1 + R_n) = W_0 \prod_{t=1}^{n} (1 + R_t) . \]
   <p lang="fr">Les rendements ne s’additionnent pas, ils se <b>multiplient</b>. Dans l’exemple de la question, \(1000 \times 1{,}5 \times 0{,}5 = 750\). Une perte de 50&nbsp;% s’applique à une somme plus grande que celle sur laquelle on a gagné 50&nbsp;% : il faudrait ensuite un gain de 100&nbsp;% pour revenir au départ.</p>
-  <p lang="en">Returns do not add up, they <b>multiply</b>. In the example of the question, \(1000 \times 1.5 \times 0.5 = 750\). The 50 % loss applies to a larger sum than the one on which 50 % was gained: a gain of 100 % would then be needed to get back to the start.</p>
+  <p lang="en">Returns do not add up, they <b>multiply</b>. In the example of the question, \(1{,}000 \times 1.5 \times 0.5 = 750\). The 50% loss applies to a larger sum than the one on which 50% was gained: a gain of 100% would then be needed to get back to the start.</p>
 </section>
 
 <section id="means">
@@ -60,7 +60,7 @@
   <p lang="en">The <b>geometric mean</b> answers another question: what <em>constant</em> return, earned every period, would have led to the same final wealth? It is the number \(R_G\) such that \((1 + R_G)^n = \prod_t (1 + R_t)\), that is</p>
   \[ R_G = \Bigl( \prod_{t=1}^{n} (1 + R_t) \Bigr)^{1/n} - 1 . \]
   <p lang="fr">Sur plusieurs années, on l’appelle aussi le <b>taux de croissance annuel composé</b> (TCAC). Dans l’exemple, \(R_A = (0{,}5 - 0{,}5)/2 = 0\) mais \(R_G = \sqrt{1{,}5 \times 0{,}5} - 1 = \sqrt{0{,}75} - 1 \approx -13{,}4\,\%\). Et en effet, \(1000 \times 0{,}866^2 \approx 750\) : c’est \(R_G\), et non \(R_A\), qui décrit ce qui est arrivé à l’argent.</p>
-  <p lang="en">Over several years, it is also called the <b>compound annual growth rate</b> (CAGR). In the example, \(R_A = (0.5 - 0.5)/2 = 0\) but \(R_G = \sqrt{1.5 \times 0.5} - 1 = \sqrt{0.75} - 1 \approx -13.4\,\%\). And indeed \(1000 \times 0.866^2 \approx 750\): it is \(R_G\), not \(R_A\), that describes what happened to the money.</p>
+  <p lang="en">Over several years, it is also called the <b>compound annual growth rate</b> (CAGR). In the example, \(R_A = (0.5 - 0.5)/2 = 0\) but \(R_G = \sqrt{1.5 \times 0.5} - 1 = \sqrt{0.75} - 1 \approx -13.4\%\). And indeed \(1{,}000 \times 0.866^2 \approx 750\): it is \(R_G\), not \(R_A\), that describes what happened to the money.</p>
   <p lang="fr">Le code ci-dessous fait ce calcul avec les fonctions de la leçon (le fichier <a href="means.mjs" target="_blank"><code>means.mjs</code></a>). Modifiez la série <code>R</code> et exécutez-le de nouveau.</p>
   <p lang="en">The code below does this computation with the lesson’s functions (the file <a href="means.mjs" target="_blank"><code>means.mjs</code></a>). Change the series <code>R</code> and run it again.</p>
   <div class="runnable" data-src="examples/two-means"></div>
@@ -90,9 +90,9 @@
   <p lang="en">To first order \(R_G \approx R_A\), so the terms \(R_G^2/2\) and \(R_A^2/2\) cancel to second order, which leaves</p>
   \[ R_G \approx R_A - \frac{s^2}{2} . \]
   <p lang="fr">La volatilité coûte donc environ \(s^2/2\) par période : c’est le <b>frein de volatilité</b> (<i>volatility drag</i>). Avec \(+50\,\%\) et \(-50\,\%\), \(s^2 = 0{,}25\) et l’approximation donne \(-12{,}5\,\%\) au lieu de \(-13{,}4\,\%\). Pour un indice boursier dont les rendements annuels ont un écart type d’environ 16&nbsp;%, le frein est de l’ordre de \(0{,}16^2/2 \approx 1{,}3\) point de pourcentage par année.</p>
-  <p lang="en">Volatility therefore costs about \(s^2/2\) per period: this is the <b>volatility drag</b>. With \(+50\,\%\) and \(-50\,\%\), \(s^2 = 0.25\) and the approximation gives \(-12.5\,\%\) instead of \(-13.4\,\%\). For a stock index whose yearly returns have a standard deviation of about 16 %, the drag is around \(0.16^2/2 \approx 1.3\) percentage points per year.</p>
+  <p lang="en">Volatility therefore costs about \(s^2/2\) per period: this is the <b>volatility drag</b>. With \(+50\%\) and \(-50\%\), \(s^2 = 0.25\) and the approximation gives \(-12.5\%\) instead of \(-13.4\%\). For a stock index whose yearly returns have a standard deviation of about 16%, the drag is around \(0.16^2/2 \approx 1.3\) percentage points per year.</p>
   <p lang="fr">L’erreur de l’approximation est d’ordre 3 : elle vient de l’asymétrie des rendements. Avec \(+50\,\%\) et \(-50\,\%\), symétriques, elle reste petite&nbsp;; avec \(+100\,\%\) puis \(-50\,\%\), \(R_G = 0\) exactement mais \(R_A - s^2/2 = 0{,}25 - 0{,}28125 \approx -3{,}1\,\%\). Essayez les deux séries dans la figure.</p>
-  <p lang="en">The error of the approximation is of order 3: it comes from the skewness of the returns. With \(+50\,\%\) and \(-50\,\%\), which are symmetric, it stays small; with \(+100\,\%\) then \(-50\,\%\), \(R_G = 0\) exactly but \(R_A - s^2/2 = 0.25 - 0.28125 \approx -3.1\,\%\). Try both series in the figure.</p>
+  <p lang="en">The error of the approximation is of order 3: it comes from the skewness of the returns. With \(+50\%\) and \(-50\%\), which are symmetric, it stays small; with \(+100\%\) then \(-50\%\), \(R_G = 0\) exactly but \(R_A - s^2/2 = 0.25 - 0.28125 \approx -3.1\%\). Try both series in the figure.</p>
 </section>
 
 <section id="log">
@@ -117,9 +117,9 @@
     <li>Pour passer de log-rendements mensuels à annuels, on additionne : la moyenne annuelle est 12 fois la moyenne mensuelle, et, si les mois sont indépendants, la variance annuelle est 12 fois la variance mensuelle. Pour des rendements simples, il faut composer : \((1 + R_{\text{mois}})^{12} - 1\), et non \(12\,R_{\text{mois}}\).</li>
   </ul>
   <ul lang="en">
-    <li>\(r_t \le R_t\) always, since \(\ln(1 + x) \le x\); the two are close for small returns (\(R = 1\,\%\) gives \(r \approx 0.995\,\%\)) and drift apart for large ones.</li>
-    <li>Log returns are symmetric: \(+50\,\%\) gives \(r = \ln 1.5 \approx +40.5\,\%\), but \(-50\,\%\) gives \(r = \ln 0.5 \approx -69.3\,\%\). Their sum, negative, shows at once that wealth went down.</li>
-    <li>A total loss, \(R = -100\,\%\), gives \(r = -\infty\): the log return only exists as long as the investment is not wiped out.</li>
+    <li>\(r_t \le R_t\) always, since \(\ln(1 + x) \le x\); the two are close for small returns (\(R = 1\%\) gives \(r \approx 0.995\%\)) and drift apart for large ones.</li>
+    <li>Log returns are symmetric: \(+50\%\) gives \(r = \ln 1.5 \approx +40.5\%\), but \(-50\%\) gives \(r = \ln 0.5 \approx -69.3\%\). Their sum, negative, shows at once that wealth went down.</li>
+    <li>A total loss, \(R = -100\%\), gives \(r = -\infty\): the log return only exists as long as the investment is not wiped out.</li>
     <li>To go from monthly to yearly log returns, add them: the yearly mean is 12 times the monthly mean and, if the months are independent, the yearly variance is 12 times the monthly variance. With simple returns, you must compound: \((1 + R_{\text{month}})^{12} - 1\), not \(12\,R_{\text{month}}\).</li>
   </ul>
   <div class="runnable" data-src="examples/log-returns"></div>
@@ -131,7 +131,7 @@
   <p lang="en">Log returns add up over time; simple returns, for their part, combine across investments. A portfolio that puts the fraction \(w_i\) of its value in investment \(i\) at the start of the period (\(\sum_i w_i = 1\)) has the simple return</p>
   \[ R_p = \sum_i w_i R_i , \qquad\qquad r_p = \ln\Bigl( \sum_i w_i e^{r_i} \Bigr) \ne \sum_i w_i r_i . \]
   <p lang="fr">Moitié dans un placement qui gagne 40&nbsp;%, moitié dans un qui perd 20&nbsp;% : le portefeuille gagne exactement 10&nbsp;%. La moyenne pondérée des log-rendements donnerait \(e^{0{,}0567} - 1 \approx 5{,}8\,\%\), ce qui est faux. D’où la règle : <b>dans le temps, les log-rendements&nbsp;; entre les placements, les rendements simples.</b></p>
-  <p lang="en">Half in an investment that gains 40 %, half in one that loses 20 %: the portfolio gains exactly 10 %. The weighted mean of the log returns would give \(e^{0.0567} - 1 \approx 5.8\,\%\), which is wrong. Hence the rule: <b>over time, log returns; across investments, simple returns.</b></p>
+  <p lang="en">Half in an investment that gains 40%, half in one that loses 20%: the portfolio gains exactly 10%. The weighted mean of the log returns would give \(e^{0.0567} - 1 \approx 5.8\%\), which is wrong. Hence the rule: <b>over time, log returns; across investments, simple returns.</b></p>
   <div class="runnable" data-src="examples/portfolio"></div>
 </section>
 
@@ -167,12 +167,12 @@
   <p lang="en">The probability of ending below the stake is</p>
   \[ P(W_n < 1) = P\bigl(\ln W_n < 0\bigr) = \Phi\Bigl( -\frac{m \sqrt{n}}{\sigma} \Bigr), \]
   <p lang="fr">où \(\Phi\) est la fonction de répartition de la loi normale centrée réduite. Si \(m > 0\), elle tend vers 0 avec l’horizon. Mais \(m\) peut être négatif alors que \(\mu\) est positif, dès que \(\sigma^2/2 > \ln(1 + \mu)\). Avec \(\mu = 5\,\%\) et \(\sigma = 40\,\%\), \(m \approx -3{,}1\,\%\) : sur 30 ans, l’espérance de la richesse est multipliée par 4,3, mais la médiane tombe à 0,39 et deux investisseurs sur trois finissent sous leur mise. Quand \(n \to \infty\), \(E[W_n] \to \infty\) et \(P(W_n < 1) \to 1\) en même temps.</p>
-  <p lang="en">where \(\Phi\) is the distribution function of the standard normal distribution. If \(m > 0\), it goes to 0 as the horizon grows. But \(m\) can be negative while \(\mu\) is positive, as soon as \(\sigma^2/2 > \ln(1 + \mu)\). With \(\mu = 5\,\%\) and \(\sigma = 40\,\%\), \(m \approx -3.1\,\%\): over 30 years, expected wealth is multiplied by 4.3, but the median falls to 0.39 and two investors out of three end below their stake. As \(n \to \infty\), \(E[W_n] \to \infty\) and \(P(W_n < 1) \to 1\) at the same time.</p>
+  <p lang="en">where \(\Phi\) is the distribution function of the standard normal distribution. If \(m > 0\), it goes to 0 as the horizon grows. But \(m\) can be negative while \(\mu\) is positive, as soon as \(\sigma^2/2 > \ln(1 + \mu)\). With \(\mu = 5\%\) and \(\sigma = 40\%\), \(m \approx -3.1\%\): over 30 years, expected wealth is multiplied by 4.3, but the median falls to 0.39 and two investors out of three end below their stake. As \(n \to \infty\), \(E[W_n] \to \infty\) and \(P(W_n < 1) \to 1\) at the same time.</p>
   <figure class="fig" data-fig="simulation">
     <div class="fig-body"></div>
     <figcaption>
       <span lang="fr">5000 placements simulés, dont 120 sont dessinés, sur une échelle logarithmique. Le rendement espéré \(\mu\) fixe l’espérance (en pointillé)&nbsp;; la volatilité \(\sigma\) écarte la médiane (en tireté) de l’espérance. Essayez \(\mu = 5\,\%\) et \(\sigma = 40\,\%\).</span>
-      <span lang="en">5000 simulated investments, 120 of them drawn, on a log scale. The expected return \(\mu\) sets the expectation (dotted); the volatility \(\sigma\) pulls the median (dashed) away from the expectation. Try \(\mu = 5\,\%\) and \(\sigma = 40\,\%\).</span>
+      <span lang="en">5,000 simulated investments, 120 of them drawn, on a log scale. The expected return \(\mu\) sets the expectation (dotted); the volatility \(\sigma\) pulls the median (dashed) away from the expectation. Try \(\mu = 5\%\) and \(\sigma = 40\%\).</span>
     </figcaption>
   </figure>
   <p lang="fr">Relancez la figure avec « Autre tirage » : la médiane simulée bouge peu, l’espérance simulée beaucoup plus. Estimer \(E[W_n]\) par la moyenne d’un échantillon est difficile, justement parce qu’elle dépend de quelques valeurs extrêmes. Le code ci-dessous fait la même simulation avec 10&nbsp;000 trajectoires. Les nombres viennent d’un générateur MRG32k3a (<a href="../../lib/random.mjs" target="_blank"><code>lib/random.mjs</code></a>) avec une graine fixe : chaque exécution redonne les mêmes trajectoires.</p>
@@ -201,34 +201,34 @@
   <ol class="exercises">
     <li>
       <p lang="fr">Un placement gagne 100&nbsp;% puis perd 50&nbsp;%. Calculez \(R_A\), \(R_G\) et la richesse finale de 1000&nbsp;$.</p>
-      <p lang="en">An investment gains 100 % then loses 50 %. Compute \(R_A\), \(R_G\) and the final wealth of $1000.</p>
+      <p lang="en">An investment gains 100% then loses 50%. Compute \(R_A\), \(R_G\) and the final wealth of $1,000.</p>
       <details><summary><span lang="fr">Solution</span><span lang="en">Solution</span></summary>
         <p lang="fr">\(R_A = (1 - 0{,}5)/2 = 25\,\%\) ; \(R_G = \sqrt{2 \times 0{,}5} - 1 = 0\) ; la richesse finale est de 1000&nbsp;$, le point de départ.</p>
-        <p lang="en">\(R_A = (1 - 0.5)/2 = 25\,\%\); \(R_G = \sqrt{2 \times 0.5} - 1 = 0\); the final wealth is $1000, the starting point.</p>
+        <p lang="en">\(R_A = (1 - 0.5)/2 = 25\%\); \(R_G = \sqrt{2 \times 0.5} - 1 = 0\); the final wealth is $1,000, the starting point.</p>
       </details>
     </li>
     <li>
       <p lang="fr">Un fonds annonce une moyenne arithmétique de 8&nbsp;% par année sur dix ans, avec un écart type des rendements annuels de 20&nbsp;%. Estimez son taux de croissance annuel composé.</p>
-      <p lang="en">A fund reports an arithmetic mean of 8 % per year over ten years, with a standard deviation of the yearly returns of 20 %. Estimate its compound annual growth rate.</p>
+      <p lang="en">A fund reports an arithmetic mean of 8% per year over ten years, with a standard deviation of the yearly returns of 20%. Estimate its compound annual growth rate.</p>
       <details><summary><span lang="fr">Solution</span><span lang="en">Solution</span></summary>
         <p lang="fr">\(R_G \approx 0{,}08 - 0{,}2^2/2 = 6\,\%\). Le frein de volatilité coûte environ deux points par année.</p>
-        <p lang="en">\(R_G \approx 0.08 - 0.2^2/2 = 6\,\%\). The volatility drag costs about two points a year.</p>
+        <p lang="en">\(R_G \approx 0.08 - 0.2^2/2 = 6\%\). The volatility drag costs about two points a year.</p>
       </details>
     </li>
     <li class="advanced">
       <p lang="fr">Les log-rendements mensuels d’un placement sont indépendants, de loi normale de moyenne 0,6&nbsp;% et d’écart type 4&nbsp;%. Donnez la loi du log-rendement annuel, puis l’espérance et la médiane du rendement simple annuel.</p>
-      <p lang="en">The monthly log returns of an investment are independent and normal, with mean 0.6 % and standard deviation 4 %. Give the distribution of the yearly log return, then the expectation and the median of the yearly simple return.</p>
+      <p lang="en">The monthly log returns of an investment are independent and normal, with mean 0.6% and standard deviation 4%. Give the distribution of the yearly log return, then the expectation and the median of the yearly simple return.</p>
       <details><summary><span lang="fr">Solution</span><span lang="en">Solution</span></summary>
         <p lang="fr">Le log-rendement annuel est la somme de douze log-rendements mensuels : \(\mathcal N(m, \sigma^2)\) avec \(m = 12 \times 0{,}6\,\% = 7{,}2\,\%\) et \(\sigma = 4\,\% \times \sqrt{12} \approx 13{,}86\,\%\). L’espérance du rendement simple annuel est \(e^{m + \sigma^2/2} - 1 \approx 8{,}50\,\%\), sa médiane \(e^{m} - 1 \approx 7{,}47\,\%\).</p>
-        <p lang="en">The yearly log return is the sum of twelve monthly log returns: \(\mathcal N(m, \sigma^2)\) with \(m = 12 \times 0.6\,\% = 7.2\,\%\) and \(\sigma = 4\,\% \times \sqrt{12} \approx 13.86\,\%\). The expectation of the yearly simple return is \(e^{m + \sigma^2/2} - 1 \approx 8.50\,\%\), its median \(e^{m} - 1 \approx 7.47\,\%\).</p>
+        <p lang="en">The yearly log return is the sum of twelve monthly log returns: \(\mathcal N(m, \sigma^2)\) with \(m = 12 \times 0.6\% = 7.2\%\) and \(\sigma = 4\% \times \sqrt{12} \approx 13.86\%\). The expectation of the yearly simple return is \(e^{m + \sigma^2/2} - 1 \approx 8.50\%\), its median \(e^{m} - 1 \approx 7.47\%\).</p>
       </details>
     </li>
     <li class="advanced">
       <p lang="fr">Dans le modèle de la section 8, avec \(\mu = 7\,\%\), à partir de quelle volatilité \(\sigma\) la médiane de \(W_n\) diminue-t-elle avec l’horizon? Vérifiez avec la figure, puis en modifiant le code de la simulation.</p>
-      <p lang="en">In the model of section 8, with \(\mu = 7\,\%\), from which volatility \(\sigma\) does the median of \(W_n\) decrease with the horizon? Check with the figure, then by changing the code of the simulation.</p>
+      <p lang="en">In the model of section 8, with \(\mu = 7\%\), from which volatility \(\sigma\) does the median of \(W_n\) decrease with the horizon? Check with the figure, then by changing the code of the simulation.</p>
       <details><summary><span lang="fr">Solution</span><span lang="en">Solution</span></summary>
         <p lang="fr">La médiane \(e^{nm}\) diminue si \(m = \ln(1{,}07) - \sigma^2/2 < 0\), soit \(\sigma > \sqrt{2 \ln 1{,}07} \approx 36{,}8\,\%\).</p>
-        <p lang="en">The median \(e^{nm}\) decreases if \(m = \ln(1.07) - \sigma^2/2 < 0\), that is \(\sigma > \sqrt{2 \ln 1.07} \approx 36.8\,\%\).</p>
+        <p lang="en">The median \(e^{nm}\) decreases if \(m = \ln(1.07) - \sigma^2/2 < 0\), that is \(\sigma > \sqrt{2 \ln 1.07} \approx 36.8\%\).</p>
       </details>
     </li>
   </ol>
@@ -243,7 +243,7 @@
 <section id="references">
   <h2><span lang="fr">Pour aller plus loin</span><span lang="en">Further reading</span></h2>
   <ul class="refs">
-    <li>J. Y. Campbell, A. W. Lo, A. C. MacKinlay, <i>The Econometrics of Financial Markets</i>, Princeton University Press, 1997, chapitre 1 / chapter 1.</li>
+    <li>J. Y. Campbell, A. W. Lo, A. C. MacKinlay, <i>The Econometrics of Financial Markets</i>, Princeton University Press, 1997, <span lang="fr">chapitre 1</span><span lang="en">chapter 1</span>.</li>
     <li>D. G. Luenberger, <i>Investment Science</i>, 2<sup>e</sup> éd. / 2nd ed., Oxford University Press, 2013.</li>
     <li>P. L’Ecuyer, « Good parameters and implementations for combined multiple recursive random number generators », <i>Operations Research</i> 47(1), 1999.</li>
     <li>G. Marsaglia, « Evaluating the normal distribution », <i>Journal of Statistical Software</i> 11(4), 2004.</li>

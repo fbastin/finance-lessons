@@ -12,10 +12,10 @@ start();
 // ---------- the calculator ----------
 
 const PRESETS = [
-  { label: '+50 %, −50 %', value: '50, -50' },
-  { label: '+100 %, −50 %', value: '100, -50' },
+  { label: { fr: '+50 %, −50 %', en: '+50%, −50%' }, value: '50, -50' },
+  { label: { fr: '+100 %, −50 %', en: '+100%, −50%' }, value: '100, -50' },
   { label: { fr: 'Dix années fictives', en: 'Ten made-up years' }, value: '12, -8, 21, 15, -18, 26, 9, 4, -11, 19' },
-  { label: { fr: 'Toujours 7 %', en: 'Always 7 %' }, value: '7, 7, 7, 7, 7' },
+  { label: { fr: 'Toujours 7 %', en: 'Always 7%' }, value: '7, 7, 7, 7, 7' },
   { label: { fr: 'Très volatil', en: 'Very volatile' }, value: '60, -40, 55, -35, 70, -45' },
 ];
 
@@ -48,7 +48,7 @@ function calculator(fig) {
     if (R.some(x => x <= -1)) {
       msg.textContent = L({
         fr: 'Une perte de 100 % ou plus ruine le placement : la moyenne géométrique n’existe plus.',
-        en: 'A loss of 100 % or more wipes the investment out: the geometric mean no longer exists.',
+        en: 'A loss of 100% or more wipes the investment out: the geometric mean no longer exists.',
       });
       return;
     }

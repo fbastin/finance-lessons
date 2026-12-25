@@ -1,7 +1,7 @@
-// +50 %, then -50 %: the arithmetic mean is zero, and yet money is lost.
+// +50%, then -50%: the arithmetic mean is zero, and yet money is lost.
 import { arithmeticMean, geometricMean, geometricApprox, wealthPath } from "../means.mjs";
 
-// Simple returns, as decimals: 0.50 means +50 %.
+// Simple returns, as decimals: 0.50 means +50%.
 const R = [0.50, -0.50];
 
 // A return as a percentage (12.34%).

@@ -2,7 +2,7 @@
 // the expected final wealth and its median do not tell the same story.
 import { simulatePaths, summarize, lognormalTheory } from "../means.mjs";
 
-const mu = 0.07;       // expected simple return, per year: E[R] = 7 %
+const mu = 0.07;       // expected simple return, per year: E[R] = 7%
 const sigma = 0.20;    // standard deviation of the yearly log return
 const years = 30;
 const n = 10000;
