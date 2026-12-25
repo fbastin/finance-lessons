@@ -33,7 +33,7 @@
   <h2><span lang="fr">1. La question</span><span lang="en">1. The question</span></h2>
   <blockquote>
     <p lang="fr">L’écran affiche 10,00&nbsp;$. J’achète 1000 actions et je paie 10&nbsp;028&nbsp;$. Je les revends aussitôt, avant que quiconque ait changé d’avis, et je reçois 9978&nbsp;$. Où sont passés les 50&nbsp;$?</p>
-    <p lang="en">The screen says $10.00. I buy 1000 shares and pay $10,028. I sell them back at once, before anyone has changed their mind, and I get $9978. Where did the $50 go?</p>
+    <p lang="en">The screen says $10.00. I buy 1,000 shares and pay $10,028. I sell them back at once, before anyone has changed their mind, and I get $9,978. Where did the $50 go?</p>
   </blockquote>
   <p lang="fr">Ce ne sont pas des frais de courtage : il n’y en a pas dans cet exemple. Les 50&nbsp;$ sont allés aux personnes qui attendaient dans le <b>carnet d’ordres</b>. Il n’existe pas <em>un</em> prix de l’action, mais une liste de prix, chacun valable pour une quantité limitée.</p>
   <p lang="en">These are not brokerage fees: there are none in this example. The $50 went to the people who were waiting in the <b>order book</b>. A share does not have <em>one</em> price, but a list of prices, each good for a limited quantity.</p>
@@ -55,7 +55,7 @@
       <tr><td><span lang="fr">9,98&nbsp;$</span><span lang="en">$9.98</span></td><td>400</td><td><span lang="fr">10,02&nbsp;$</span><span lang="en">$10.02</span></td><td>200</td></tr>
       <tr><td><span lang="fr">9,97&nbsp;$</span><span lang="en">$9.97</span></td><td>500</td><td><span lang="fr">10,04&nbsp;$</span><span lang="en">$10.04</span></td><td>400</td></tr>
       <tr><td><span lang="fr">9,95&nbsp;$</span><span lang="en">$9.95</span></td><td>800</td><td><span lang="fr">10,05&nbsp;$</span><span lang="en">$10.05</span></td><td>600</td></tr>
-      <tr><td><span lang="fr">9,94&nbsp;$</span><span lang="en">$9.94</span></td><td>1100</td><td><span lang="fr">10,06&nbsp;$</span><span lang="en">$10.06</span></td><td>1500</td></tr>
+      <tr><td><span lang="fr">9,94&nbsp;$</span><span lang="en">$9.94</span></td><td><span lang="fr">1100</span><span lang="en">1,100</span></td><td><span lang="fr">10,06&nbsp;$</span><span lang="en">$10.06</span></td><td><span lang="fr">1500</span><span lang="en">1,500</span></td></tr>
     </tbody>
   </table>
   <p lang="fr">Quelques mots de vocabulaire :</p>
@@ -97,8 +97,8 @@
       <tr><td>1</td><td><span lang="fr">10,01&nbsp;$</span><span lang="en">$10.01</span></td><td>0</td><td>300</td><td>300</td></tr>
       <tr><td>2</td><td><span lang="fr">10,02&nbsp;$</span><span lang="en">$10.02</span></td><td>1</td><td>200</td><td>500</td></tr>
       <tr><td>3</td><td><span lang="fr">10,04&nbsp;$</span><span lang="en">$10.04</span></td><td>3</td><td>400</td><td>900</td></tr>
-      <tr><td>4</td><td><span lang="fr">10,05&nbsp;$</span><span lang="en">$10.05</span></td><td>4</td><td>600</td><td>1500</td></tr>
-      <tr><td>5</td><td><span lang="fr">10,06&nbsp;$</span><span lang="en">$10.06</span></td><td>5</td><td>1500</td><td>3000</td></tr>
+      <tr><td>4</td><td><span lang="fr">10,05&nbsp;$</span><span lang="en">$10.05</span></td><td>4</td><td>600</td><td><span lang="fr">1500</span><span lang="en">1,500</span></td></tr>
+      <tr><td>5</td><td><span lang="fr">10,06&nbsp;$</span><span lang="en">$10.06</span></td><td>5</td><td><span lang="fr">1500</span><span lang="en">1,500</span></td><td><span lang="fr">3000</span><span lang="en">3,000</span></td></tr>
     </tbody>
   </table>
   <p lang="fr">Attention à ne pas confondre <b>niveau</b> et <b>échelon</b>. L’échelon est un pas de la grille des prix permis&nbsp;; le niveau est un prix <em>occupé</em>. Personne ne vend à 10,03&nbsp;$ : ce prix n’est pas un niveau, et le troisième niveau est à trois échelons du premier, pas à deux. Ces trous coûtent cher aux gros ordres, comme on le verra à la section 5.</p>
@@ -165,14 +165,14 @@
 <section id="walk">
   <h2><span lang="fr">5. Un gros ordre traverse le carnet</span><span lang="en">5. A large order walks through the book</span></h2>
   <p lang="fr">Revenons aux 1000 actions. Au meilleur prix, 10,01&nbsp;$, il n’y en a que 300. L’ordre au marché prend donc les 300 premières, puis monte d’un niveau, et ainsi de suite :</p>
-  <p lang="en">Back to the 1000 shares. At the best price, $10.01, there are only 300. The market order therefore takes those 300, then moves up one level, and so on:</p>
+  <p lang="en">Back to the 1,000 shares. At the best price, $10.01, there are only 300. The market order therefore takes those 300, then moves up one level, and so on:</p>
   <div lang="fr">\[ 300 \times 10{,}01 + 200 \times 10{,}02 + 400 \times 10{,}04 + 100 \times 10{,}05 = 10\,028\ \$ . \]</div>
   <div lang="en">\[ 300 \times 10.01 + 200 \times 10.02 + 400 \times 10.04 + 100 \times 10.05 = \$10{,}028 . \]</div>
   <p lang="fr">Le dernier niveau touché est le premier dont la profondeur cumulée suffit, \(K = \min\{k : Q_k \ge Q\}\). Ici \(Q_3 = 900 < 1000 \le Q_4 = 1500\), donc \(K = 4\). L’ordre vide les niveaux 1 à \(K - 1\) et prend le reste, \(Q - Q_{K-1}\), au niveau \(K\). Notons \(p_i\) le prix du niveau \(i\) du côté où l’on se sert (\(a_i\) pour un achat, \(b_i\) pour une vente). Le <b>prix moyen</b> est la moyenne des prix pondérée par les quantités prises,</p>
-  <p lang="en">The last level reached is the first one whose cumulative depth is enough, \(K = \min\{k : Q_k \ge Q\}\). Here \(Q_3 = 900 < 1000 \le Q_4 = 1500\), so \(K = 4\). The order empties levels 1 to \(K - 1\) and takes the rest, \(Q - Q_{K-1}\), at level \(K\). Write \(p_i\) for the price of level \(i\) on the side the order takes from (\(a_i\) for a purchase, \(b_i\) for a sale). The <b>average price</b> is the mean of the prices weighted by the quantities taken,</p>
+  <p lang="en">The last level reached is the first one whose cumulative depth is enough, \(K = \min\{k : Q_k \ge Q\}\). Here \(Q_3 = 900 < 1{,}000 \le Q_4 = 1{,}500\), so \(K = 4\). The order empties levels 1 to \(K - 1\) and takes the rest, \(Q - Q_{K-1}\), at level \(K\). Write \(p_i\) for the price of level \(i\) on the side the order takes from (\(a_i\) for a purchase, \(b_i\) for a sale). The <b>average price</b> is the mean of the prices weighted by the quantities taken,</p>
   \[ \bar p(Q) = \frac{1}{Q} \Bigl[ \sum_{i=1}^{K-1} p_i\, q_i + p_K \bigl( Q - Q_{K-1} \bigr) \Bigr] . \]
   <p lang="fr">Ici \(\bar p(1000) = 10{,}028\)&nbsp;$. Par rapport au milieu de la fourchette, un achat coûte donc, par action,</p>
-  <p lang="en">Here \(\bar p(1000) = \$10.028\). Compared with the mid-price, a purchase therefore costs, per share,</p>
+  <p lang="en">Here \(\bar p(1{,}000) = \$10.028\). Compared with the mid-price, a purchase therefore costs, per share,</p>
   <div lang="fr">\[ \bar p(Q) - m = \underbrace{\frac{a - b}{2}}_{\text{demi-fourchette}} + \underbrace{\bar p(Q) - a}_{\text{profondeur}} . \]</div>
   <div lang="en">\[ \bar p(Q) - m = \underbrace{\frac{a - b}{2}}_{\text{half-spread}} + \underbrace{\bar p(Q) - a}_{\text{depth}} . \]</div>
   <p lang="fr">Tout le monde paie la demi-fourchette, même pour une seule action. La profondeur ne coûte qu’aux ordres plus gros que la quantité offerte au meilleur prix. Dans l’exemple, l’achat coûte \(1 + 1{,}8 = 2{,}8\)&nbsp;¢ par action, soit 28&nbsp;$. La vente, de l’autre côté du carnet, coûte \(1 + 1{,}2 = 2{,}2\)&nbsp;¢ par action, soit 22&nbsp;$. Voilà les 50&nbsp;$.</p>
@@ -181,7 +181,7 @@
   <p lang="en">The cost of depth can be split between the changes of level. When going from level \(k\) to level \(k+1\), the order pays the gap \(a_{k+1} - a_k\) on all the shares it still needs, \(Q - Q_k\):</p>
   \[ \bar p(Q) - a = \frac{1}{Q} \sum_{k=1}^{K-1} (a_{k+1} - a_k)(Q - Q_k) . \]
   <p lang="fr">Pour nos 1000 actions, cela fait \((1 \times 700 + 2 \times 500 + 1 \times 100)/1000 = 1{,}8\)&nbsp;¢. Plus de la moitié vient du passage du niveau 2 au niveau 3, qui saute deux échelons d’un coup à cause du trou à 10,03&nbsp;$.</p>
-  <p lang="en">For our 1000 shares, this gives \((1 \times 700 + 2 \times 500 + 1 \times 100)/1000 = 1.8\)¢. More than half comes from the jump between levels 2 and 3, two ticks at once because of the gap at $10.03.</p>
+  <p lang="en">For our 1,000 shares, this gives \((1 \times 700 + 2 \times 500 + 1 \times 100)/1{,}000 = 1.8\)¢. More than half comes from the jump between levels 2 and 3, two ticks at once because of the gap at $10.03.</p>
   <p class="key" lang="fr">Le prix affiché est celui d’une petite quantité. Le prix d’un ordre dépend de sa taille.</p>
   <p class="key" lang="en">The quoted price is the price of a small quantity. The price of an order depends on its size.</p>
   <div class="runnable" data-src="examples/round-trip"></div>
@@ -348,20 +348,20 @@
       <p lang="en">In the book of section 2, you sell 700 shares at market. What is the average price, and how much does the order cost compared with the mid-price?</p>
       <details><summary><span lang="fr">Solution</span><span lang="en">Solution</span></summary>
         <p lang="fr">On reçoit \(200 \times 9{,}99 + 400 \times 9{,}98\) \({}+ 100 \times 9{,}97 = 6987\)&nbsp;$, soit environ 9,9814&nbsp;$ par action. Au milieu de la fourchette, on aurait reçu 7000&nbsp;$ : l’ordre coûte 13&nbsp;$, dont 7&nbsp;$ de demi-fourchette.</p>
-        <p lang="en">You receive \(200 \times 9.99 + 400 \times 9.98\) \({}+ 100 \times 9.97 = \$6987\), about $9.9814 per share. At the mid-price, you would have received $7000: the order costs $13, of which $7 is the half-spread.</p>
+        <p lang="en">You receive \(200 \times 9.99 + 400 \times 9.98\) \({}+ 100 \times 9.97 = \$6{,}987\), about $9.9814 per share. At the mid-price, you would have received $7,000: the order costs $13, of which $7 is the half-spread.</p>
       </details>
     </li>
     <li>
       <p lang="fr">Dans le carnet de la section 2, un acheteur place un ordre à cours limité de 100 actions à 10,00&nbsp;$, puis un vendeur en place un de 300 actions à 10,03&nbsp;$. Quels sont le nouveau milieu de la fourchette et le nouveau numéro du niveau à 10,04&nbsp;$? Jusqu’à quel niveau va maintenant un achat au marché de 1000 actions?</p>
-      <p lang="en">In the book of section 2, a buyer places a limit order for 100 shares at $10.00, then a seller places one for 300 shares at $10.03. What are the new mid-price and the new number of the level at $10.04? Which level does a market order to buy 1000 shares reach now?</p>
+      <p lang="en">In the book of section 2, a buyer places a limit order for 100 shares at $10.00, then a seller places one for 300 shares at $10.03. What are the new mid-price and the new number of the level at $10.04? Which level does a market order to buy 1,000 shares reach now?</p>
       <details><summary><span lang="fr">Solution</span><span lang="en">Solution</span></summary>
         <p lang="fr">L’achat à 10,00&nbsp;$ tombe dans la fourchette : il devient le niveau 1 à l’achat, et le milieu passe à \((10{,}00 + 10{,}01)/2 = 10{,}005\)&nbsp;$. La vente à 10,03&nbsp;$ crée un troisième niveau à la vente&nbsp;; celui de 10,04&nbsp;$ devient le quatrième. Les profondeurs cumulées sont maintenant 300, 500, 800, 1200, … : l’achat de 1000 actions va jusqu’au niveau 4. C’est le même numéro qu’avant, mais à 10,04&nbsp;$ au lieu de 10,05&nbsp;$.</p>
-        <p lang="en">The buy order at $10.00 falls inside the spread: it becomes level 1 of the bids, and the mid-price moves to \((10.00 + 10.01)/2 = \$10.005\). The sell order at $10.03 creates a third ask level; the one at $10.04 becomes the fourth. The cumulative depths are now 300, 500, 800, 1200, …: buying 1000 shares reaches level 4. This is the same number as before, but at $10.04 instead of $10.05.</p>
+        <p lang="en">The buy order at $10.00 falls inside the spread: it becomes level 1 of the bids, and the mid-price moves to \((10.00 + 10.01)/2 = \$10.005\). The sell order at $10.03 creates a third ask level; the one at $10.04 becomes the fourth. The cumulative depths are now 300, 500, 800, 1,200, …: buying 1,000 shares reaches level 4. This is the same number as before, but at $10.04 instead of $10.05.</p>
       </details>
     </li>
     <li>
       <p lang="fr">Vous voulez acheter 1000 actions sans payer plus de 10,02&nbsp;$ chacune. Quel ordre placer, et que devient le carnet?</p>
-      <p lang="en">You want to buy 1000 shares without paying more than $10.02 for any of them. Which order should you place, and what becomes of the book?</p>
+      <p lang="en">You want to buy 1,000 shares without paying more than $10.02 for any of them. Which order should you place, and what becomes of the book?</p>
       <details><summary><span lang="fr">Solution</span><span lang="en">Solution</span></summary>
         <p lang="fr">Un ordre d’achat à cours limité de 10,02&nbsp;$. Il prend 300 actions à 10,01&nbsp;$ et 200 à 10,02&nbsp;$. Les 500 autres attendent à 10,02&nbsp;$, qui devient le cours acheteur. Le cours vendeur passe à 10,04&nbsp;$, et le milieu de la fourchette à 10,03&nbsp;$ : votre ordre a fait bouger le prix, et rien ne garantit que le reste s’exécutera.</p>
         <p lang="en">A limit order to buy at $10.02. It takes 300 shares at $10.01 and 200 at $10.02. The other 500 wait at $10.02, which becomes the bid. The ask moves to $10.04, and the mid-price to $10.03: your order has moved the price, and nothing guarantees that the rest will trade.</p>

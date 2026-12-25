@@ -25,5 +25,5 @@ for (let r = 1; r <= n; r++) {
   sim.run(10);
   later += (sim.mid - before) / n;
 }
-console.log("Buying 1000 shares, on average over", n, "markets:");
+console.log("Buying 1,000 shares, on average over", n, "markets:");
 console.log("  the mid-price jumps at once by", f(jump, 2), "¢; ten seconds later, it is still", f(later, 2), "¢ higher");

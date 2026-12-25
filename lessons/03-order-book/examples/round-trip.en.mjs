@@ -1,4 +1,4 @@
-// Buy 1000 shares with a market order, then sell them back at once.
+// Buy 1,000 shares with a market order, then sell them back at once.
 import { lessonBook, averagePrice, quote } from "../book.mjs";
 
 const Q = 1000;
