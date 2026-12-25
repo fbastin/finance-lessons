@@ -13,7 +13,7 @@ school to graduate school and is shown for each section.
    (`lessons/01-means/`): simple and log returns, the AM–GM inequality, volatility drag,
    which returns add up over time and which across a portfolio, expected against median
    wealth in the lognormal model.
-2. **Limit order book / Le carnet d'ordres**
+2. **Limit order book / Le carnet d'ordres à cours limité**
    (`lessons/02-order-book/`): the limit order book, price levels and depth, price-time priority, the cost of a market
    order (half-spread and depth), market against limit orders, a simulated market of random orders, and the probability of the next
    price move given the two best queues.
