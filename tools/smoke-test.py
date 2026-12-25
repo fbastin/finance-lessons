@@ -63,8 +63,9 @@ with sync_playwright() as p:
                     page.locator('.lang-toggle').click()
                     other = 'en' if lang == 'fr' else 'fr'
                     check('edited' in first.inner_text(), 'an edited block keeps its code across languages')
-                    second = blocks[1].locator('.cm-content').inner_text() if len(blocks) > 1 else ''
-                    check(('Moyenne' in second or 'Rendements' in second) if other == 'fr' else ('Simple returns' in second or 'Mean' in second), 'an untouched block follows the language')
+                    src = blocks[1].get_attribute('data-src')
+                    want = (ROOT / page_path / f'{src}.{other}.mjs').read_text(encoding='utf-8').splitlines()[0]
+                    check(want in blocks[1].locator('.cm-content').inner_text(), 'an untouched block follows the language')
                     page.locator('.lang-toggle').click()
                     page.reload()
                     page.wait_for_load_state('networkidle')

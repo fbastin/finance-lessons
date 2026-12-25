@@ -2,7 +2,7 @@
 //
 //   lineChart(svgHost, {
 //     width, height, x: [min, max], y: [min, max], logY,
-//     xLabel, yLabel, xTicks, yFormat,
+//     xLabel, yLabel, xTicks, xFormat, yFormat,
 //     series: [{ points: [[x, y], ...], cls: 'css class', label }],
 //     hlines: [{ y, cls }],
 //   })
@@ -60,7 +60,7 @@ export function lineChart(host, o) {
   }
   for (const v of o.xTicks ?? niceTicks(x0, x1, 6)) {
     grid.append(s('line', { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, class: 'v' }));
-    grid.append(s('text', { x: X(v), y: H - m.b + 16, 'text-anchor': 'middle' }, String(v)));
+    grid.append(s('text', { x: X(v), y: H - m.b + 16, 'text-anchor': 'middle' }, o.xFormat ? o.xFormat(v) : String(v)));
   }
   svg.append(grid);
   if (o.xLabel) svg.append(s('text', { x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle', class: 'axis-label' }, o.xLabel));

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limit order book · Finance mathématique</title>
+<meta name="description" content="Le carnet d’ordres : cours acheteur et vendeur, fourchette, niveaux de prix et profondeur, priorité prix-temps, ordre au marché et ordre à cours limité, coût d’un gros ordre, déséquilibre des files : une mini-leçon avec du code à exécuter. / The limit order book: bid and ask, spread, price levels and depth, price-time priority, market and limit orders, cost of a large order, queue imbalance: a mini-lesson with code to run.">
+<link rel="stylesheet" href="../../shared/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/lesson.css">
+</head>
+<body data-title-fr="Limit order book · Finance mathématique" data-title-en="Limit order book · Mathematical finance">
+<script src="../../shared/lang.js"></script>
+
+<header class="top">
+  <a class="back" href="../../index.html"><span lang="fr">← Finance mathématique</span><span lang="en">← Mathematical finance</span></a>
+  <button type="button" class="lang-toggle" hidden></button>
+</header>
+
+<main class="lesson">
+
+<header class="lesson-head">
+  <p class="kicker"><span lang="fr">Leçon 2 · Le carnet d’ordres</span><span lang="en">Lesson 2</span></p>
+  <h1><span lang="fr">Limit order book</span><span lang="en">Limit order book</span></h1>
+  <p class="levels">
+    <span class="level level-1" lang="fr">Secondaire et cégep : sections 1 à 8</span>
+    <span class="level level-1" lang="en">High school and college: sections 1 to 8</span>
+    <span class="level level-3" lang="fr">Université : section 9 et exercices 4 et 5</span>
+    <span class="level level-3" lang="en">University: section 9 and exercises 4 and 5</span>
+  </p>
+</header>
+
+<section id="question">
+  <h2><span lang="fr">1. La question</span><span lang="en">1. The question</span></h2>
+  <blockquote>
+    <p lang="fr">L’écran affiche 10,00&nbsp;$. J’achète 1000 actions et je paie 10&nbsp;028&nbsp;$. Je les revends aussitôt, avant que quiconque ait changé d’avis, et je reçois 9978&nbsp;$. Où sont passés les 50&nbsp;$?</p>
+    <p lang="en">The screen says $10.00. I buy 1000 shares and pay $10,028. I sell them back at once, before anyone has changed their mind, and I get $9978. Where did the $50 go?</p>
+  </blockquote>
+  <p lang="fr">Ce ne sont pas des frais de courtage : il n’y en a pas dans cet exemple. Les 50&nbsp;$ sont allés aux personnes qui attendaient dans le <b>carnet d’ordres</b>. Il n’existe pas <em>un</em> prix de l’action, mais une liste de prix, chacun valable pour une quantité limitée.</p>
+  <p lang="en">These are not brokerage fees: there are none in this example. The $50 went to the people who were waiting in the <b>order book</b>. A share does not have <em>one</em> price, but a list of prices, each good for a limited quantity.</p>
+</section>
+
+<section id="book">
+  <h2><span lang="fr">2. Le carnet d’ordres</span><span lang="en">2. The order book</span></h2>
+  <p lang="fr">La plupart des bourses modernes tiennent, pour chaque titre, un <b>carnet d’ordres à cours limité</b> (<i>limit order book</i>, ou LOB) : la liste des offres d’achat et de vente qui n’ont pas encore trouvé preneur. Voici celui de notre exemple, un titre fictif.</p>
+  <p lang="en">Most modern exchanges keep, for each security, a <b>limit order book</b> (LOB): the list of the offers to buy and to sell that have not found a taker yet. Here is the one of our example, a made-up security.</p>
+  <table class="plain">
+    <thead><tr>
+      <th><span lang="fr">Achats : prix</span><span lang="en">Bids: price</span></th>
+      <th><span lang="fr">Quantité</span><span lang="en">Quantity</span></th>
+      <th><span lang="fr">Ventes : prix</span><span lang="en">Asks: price</span></th>
+      <th><span lang="fr">Quantité</span><span lang="en">Quantity</span></th>
+    </tr></thead>
+    <tbody>
+      <tr><td>\(b\) = <b><span lang="fr">9,99&nbsp;$</span><span lang="en">$9.99</span></b></td><td>200</td><td>\(a\) = <b><span lang="fr">10,01&nbsp;$</span><span lang="en">$10.01</span></b></td><td>300</td></tr>
+      <tr><td><span lang="fr">9,98&nbsp;$</span><span lang="en">$9.98</span></td><td>400</td><td><span lang="fr">10,02&nbsp;$</span><span lang="en">$10.02</span></td><td>200</td></tr>
+      <tr><td><span lang="fr">9,97&nbsp;$</span><span lang="en">$9.97</span></td><td>500</td><td><span lang="fr">10,04&nbsp;$</span><span lang="en">$10.04</span></td><td>400</td></tr>
+      <tr><td><span lang="fr">9,95&nbsp;$</span><span lang="en">$9.95</span></td><td>800</td><td><span lang="fr">10,05&nbsp;$</span><span lang="en">$10.05</span></td><td>600</td></tr>
+      <tr><td><span lang="fr">9,94&nbsp;$</span><span lang="en">$9.94</span></td><td>1100</td><td><span lang="fr">10,06&nbsp;$</span><span lang="en">$10.06</span></td><td>1500</td></tr>
+    </tbody>
+  </table>
+  <p lang="fr">Quelques mots de vocabulaire :</p>
+  <p lang="en">Some vocabulary:</p>
+  <ul lang="fr">
+    <li>Le <b>cours acheteur</b> \(b\) (<i>bid</i>) est le prix le plus élevé qu’un acheteur en attente accepte de payer.</li>
+    <li>Le <b>cours vendeur</b> \(a\) (<i>ask</i>) est le prix le plus bas qu’un vendeur en attente accepte de recevoir.</li>
+    <li>La <b>fourchette</b> (<i>spread</i>) est l’écart \(a - b\), ici 2&nbsp;¢. Le <b>milieu de la fourchette</b> (<i>mid-price</i>) est \(m = (a + b)/2\), ici 10,00&nbsp;$.</li>
+    <li>La <b>profondeur</b> est la quantité offerte à chaque prix. L’<b>échelon</b> \(\delta\) (<i>tick</i>) est le plus petit écart permis entre deux prix, ici 1&nbsp;¢.</li>
+  </ul>
+  <ul lang="en">
+    <li>The <b>bid</b> \(b\) is the highest price that a waiting buyer agrees to pay.</li>
+    <li>The <b>ask</b> \(a\) is the lowest price that a waiting seller agrees to receive.</li>
+    <li>The <b>spread</b> is the difference \(a - b\), here 2¢. The <b>mid-price</b> is \(m = (a + b)/2\), here $10.00.</li>
+    <li>The <b>depth</b> is the quantity offered at each price. The <b>tick</b> \(\delta\) is the smallest allowed step between two prices, here 1¢.</li>
+  </ul>
+  <p lang="fr">On a toujours \(b < a\) : si un acheteur offrait au moins ce que demande un vendeur, ils auraient déjà conclu. Les 10,00&nbsp;$ de l’écran sont le milieu de la fourchette. Personne, dans ce carnet, n’offre d’acheter ou de vendre à ce prix.</p>
+  <p lang="en">We always have \(b < a\): if a buyer offered at least what a seller asks, they would already have traded. The $10.00 on the screen is the mid-price. Nobody in this book offers to buy or to sell at that price.</p>
+</section>
+
+<section id="levels">
+  <h2><span lang="fr">3. Les niveaux de prix</span><span lang="en">3. Price levels</span></h2>
+  <p lang="fr">Un <b>niveau</b> est un prix auquel au moins un ordre attend, avec tous les ordres qui attendent à ce prix. On numérote les niveaux de chaque côté à partir du meilleur prix. À la vente, les prix montent, \(a_1 < a_2 < \cdots\)&nbsp;; à l’achat, ils descendent, \(b_1 > b_2 > \cdots\). Le premier niveau donne les deux cours de la section précédente : \(a = a_1\) et \(b = b_1\).</p>
+  <p lang="en">A <b>level</b> is a price at which at least one order waits, together with all the orders that wait at that price. The levels of each side are numbered from the best price. On the ask side, prices go up, \(a_1 < a_2 < \cdots\); on the bid side, they go down, \(b_1 > b_2 > \cdots\). The first level gives the bid and the ask of the previous section: \(a = a_1\) and \(b = b_1\).</p>
+  <p lang="fr">Si \(q_i\) actions attendent au niveau \(i\), la <b>profondeur cumulée</b> des \(k\) premiers niveaux est</p>
+  <p lang="en">If \(q_i\) shares wait at level \(i\), the <b>cumulative depth</b> of the first \(k\) levels is</p>
+  \[ Q_k = q_1 + q_2 + \cdots + q_k . \]
+  <p lang="fr">C’est la quantité qu’on peut acheter sans dépasser le prix \(a_k\). Côté vente, notre carnet donne :</p>
+  <p lang="en">It is the quantity that can be bought without going above the price \(a_k\). On the ask side, our book gives:</p>
+  <table class="plain">
+    <thead><tr>
+      <th><span lang="fr">Niveau \(i\)</span><span lang="en">Level \(i\)</span></th>
+      <th><span lang="fr">Prix \(a_i\)</span><span lang="en">Price \(a_i\)</span></th>
+      <th><span lang="fr">Échelons au-dessus de \(a_1\)</span><span lang="en">Ticks above \(a_1\)</span></th>
+      <th>\(q_i\)</th>
+      <th>\(Q_i\)</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>1</td><td><span lang="fr">10,01&nbsp;$</span><span lang="en">$10.01</span></td><td>0</td><td>300</td><td>300</td></tr>
+      <tr><td>2</td><td><span lang="fr">10,02&nbsp;$</span><span lang="en">$10.02</span></td><td>1</td><td>200</td><td>500</td></tr>
+      <tr><td>3</td><td><span lang="fr">10,04&nbsp;$</span><span lang="en">$10.04</span></td><td>3</td><td>400</td><td>900</td></tr>
+      <tr><td>4</td><td><span lang="fr">10,05&nbsp;$</span><span lang="en">$10.05</span></td><td>4</td><td>600</td><td>1500</td></tr>
+      <tr><td>5</td><td><span lang="fr">10,06&nbsp;$</span><span lang="en">$10.06</span></td><td>5</td><td>1500</td><td>3000</td></tr>
+    </tbody>
+  </table>
+  <p lang="fr">Attention à ne pas confondre <b>niveau</b> et <b>échelon</b>. L’échelon est un pas de la grille des prix permis&nbsp;; le niveau est un prix <em>occupé</em>. Personne ne vend à 10,03&nbsp;$ : ce prix n’est pas un niveau, et le troisième niveau est à trois échelons du premier, pas à deux. Ces trous coûtent cher aux gros ordres, comme on le verra à la section 5.</p>
+  <p lang="en">Do not confuse a <b>level</b> with a <b>tick</b>. The tick is one step of the grid of allowed prices; a level is an <em>occupied</em> price. Nobody sells at $10.03: this price is not a level, and the third level is three ticks away from the first, not two. These gaps are expensive for large orders, as section 5 will show.</p>
+  <p lang="fr">Les niveaux naissent et disparaissent sans arrêt :</p>
+  <p lang="en">Levels appear and disappear all the time:</p>
+  <ul lang="fr">
+    <li>Un ordre placé à un prix déjà occupé allonge la file de ce niveau, sans changer les prix.</li>
+    <li>Un ordre placé à un prix libre crée un niveau. S’il tombe dans la fourchette, il devient le niveau 1, et tous les autres reculent d’un rang.</li>
+    <li>Un niveau dont le dernier ordre est exécuté ou annulé disparaît, et tous les suivants avancent d’un rang. Si c’était le niveau 1, le cours change.</li>
+  </ul>
+  <ul lang="en">
+    <li>An order placed at an occupied price makes the queue of that level longer, without changing the prices.</li>
+    <li>An order placed at a free price creates a level. If it falls inside the spread, it becomes level 1, and all the others move back by one.</li>
+    <li>A level whose last order is filled or cancelled disappears, and all the next ones move up by one. If it was level 1, the bid or the ask changes.</li>
+  </ul>
+  <p lang="fr"><b>L’autre sens du mot.</b> Les fournisseurs de données parlent aussi de niveaux 1, 2 et 3, mais pour dire combien de détails on voit :</p>
+  <p lang="en"><b>The other meaning of the word.</b> Data vendors also speak of levels 1, 2 and 3, but to say how much detail you see:</p>
+  <table class="plain">
+    <thead><tr>
+      <th><span lang="fr">Données</span><span lang="en">Data</span></th>
+      <th><span lang="fr">Ce qu’on voit</span><span lang="en">What you see</span></th>
+      <th><span lang="fr">Ce qu’on peut calculer</span><span lang="en">What you can compute</span></th>
+    </tr></thead>
+    <tbody>
+      <tr><td><span lang="fr">Niveau 1 (L1)</span><span lang="en">Level 1 (L1)</span></td><td><span lang="fr">le meilleur prix de chaque côté et sa quantité</span><span lang="en">the best price on each side and its quantity</span></td><td><span lang="fr">la fourchette et son milieu</span><span lang="en">the spread and the mid-price</span></td></tr>
+      <tr><td><span lang="fr">Niveau 2 (L2)</span><span lang="en">Level 2 (L2)</span></td><td><span lang="fr">la quantité totale à chaque prix, souvent pour les 5 ou 10 premiers niveaux</span><span lang="en">the total quantity at each price, often for the first 5 or 10 levels</span></td><td><span lang="fr">le coût d’un gros ordre</span><span lang="en">the cost of a large order</span></td></tr>
+      <tr><td><span lang="fr">Niveau 3 (L3)</span><span lang="en">Level 3 (L3)</span></td><td><span lang="fr">chaque ordre, un par un</span><span lang="en">every order, one by one</span></td><td><span lang="fr">sa place dans la file</span><span lang="en">your place in the queue</span></td></tr>
+    </tbody>
+  </table>
+  <p lang="fr">L’usage varie un peu d’un fournisseur à l’autre. Et même au niveau 3, une partie des quantités peut rester invisible : beaucoup de bourses acceptent des ordres cachés, ou dont seule une petite partie est affichée.</p>
+  <p lang="en">Usage varies a little from one vendor to another. And even at level 3, part of the quantities can stay out of sight: many exchanges accept hidden orders, or orders that show only a small part of their size.</p>
+  <figure class="fig" data-fig="levels">
+    <div class="fig-body"></div>
+    <figcaption>
+      <span lang="fr">Le même carnet avec trois degrés de détail. Au niveau 3, chaque morceau d’une barre est un ordre, le plus ancien à gauche. Le graphique montre la profondeur cumulée : chaque marche verticale est un niveau de prix, et sa hauteur est la quantité \(q_i\) qui y attend.</span>
+      <span lang="en">The same book with three degrees of detail. At level 3, each piece of a bar is one order, the oldest on the left. The chart shows the cumulative depth: each vertical step is a price level, and its height is the quantity \(q_i\) that waits there.</span>
+    </figcaption>
+  </figure>
+  <div class="runnable" data-src="examples/levels"></div>
+</section>
+
+<section id="priority">
+  <h2><span lang="fr">4. Qui passe en premier</span><span lang="en">4. Who goes first</span></h2>
+  <p lang="fr">Il y a deux façons de participer :</p>
+  <p lang="en">There are two ways to take part:</p>
+  <ul lang="fr">
+    <li>L’<b>ordre à cours limité</b> fixe un prix : « acheter 100 actions à 9,99&nbsp;$ au plus ». S’il ne trouve pas preneur tout de suite, il attend dans le carnet.</li>
+    <li>L’<b>ordre au marché</b> ne fixe pas de prix : « acheter 100 actions maintenant ». Il s’exécute contre les ordres qui attendent, aux meilleurs prix disponibles.</li>
+  </ul>
+  <ul lang="en">
+    <li>A <b>limit order</b> sets a price: “buy 100 shares at $9.99 at most”. If it finds no taker right away, it waits in the book.</li>
+    <li>A <b>market order</b> sets no price: “buy 100 shares now”. It trades with the waiting orders, at the best prices available.</li>
+  </ul>
+  <p lang="fr">Quand plusieurs ordres attendent, la règle la plus courante est la <b>priorité prix-temps</b> : le meilleur prix d’abord et, à prix égal, le plus ancien d’abord. Chaque prix est donc une file d’attente. Annuler son ordre et le replacer renvoie au bout de la file.</p>
+  <p lang="en">When several orders wait, the most common rule is <b>price-time priority</b>: the best price first and, at equal prices, the oldest first. Each price is therefore a waiting line. Cancelling an order and placing it again sends it to the back of the line.</p>
+  <p lang="fr">Les bourses ajoutent leurs variantes. À Toronto, à prix égal, un ordre entrant rencontre d’abord les ordres du même courtier, avant que l’ancienneté compte (<a href="https://www.tsx.com/ebooks/en/order-types-guide/12">guide des types d’ordres de la TSX</a>). Le code de la leçon s’en tient à la règle prix-temps.</p>
+  <p lang="en">Exchanges add their own variants. In Toronto, at equal prices, an incoming order first meets the orders of the same broker, before age counts (<a href="https://www.tsx.com/ebooks/en/order-types-guide/12">TSX order types guide</a>). The code of the lesson sticks to the price-time rule.</p>
+  <div class="runnable" data-src="examples/priority"></div>
+  <p lang="fr">Alice est arrivée la première, mais elle demande plus cher : elle attend encore. L’ordre de David montre qu’un ordre à cours limité peut faire les deux : prendre ce qui est offert à son prix, puis attendre pour le reste. Il devient alors le meilleur acheteur du carnet.</p>
+  <p lang="en">Alice came first, but she asks for more: she is still waiting. David’s order shows that a limit order can do both: take what is offered at its price, then wait for the rest. It then becomes the best bid of the book.</p>
+</section>
+
+<section id="walk">
+  <h2><span lang="fr">5. Un gros ordre traverse le carnet</span><span lang="en">5. A large order walks through the book</span></h2>
+  <p lang="fr">Revenons aux 1000 actions. Au meilleur prix, 10,01&nbsp;$, il n’y en a que 300. L’ordre au marché prend donc les 300 premières, puis monte d’un niveau, et ainsi de suite :</p>
+  <p lang="en">Back to the 1000 shares. At the best price, $10.01, there are only 300. The market order therefore takes those 300, then moves up one level, and so on:</p>
+  <div lang="fr">\[ 300 \times 10{,}01 + 200 \times 10{,}02 + 400 \times 10{,}04 + 100 \times 10{,}05 = 10\,028\ \$ . \]</div>
+  <div lang="en">\[ 300 \times 10.01 + 200 \times 10.02 + 400 \times 10.04 + 100 \times 10.05 = \$10{,}028 . \]</div>
+  <p lang="fr">Le dernier niveau touché est le premier dont la profondeur cumulée suffit, \(K = \min\{k : Q_k \ge Q\}\). Ici \(Q_3 = 900 < 1000 \le Q_4 = 1500\), donc \(K = 4\). L’ordre vide les niveaux 1 à \(K - 1\) et prend le reste, \(Q - Q_{K-1}\), au niveau \(K\). Notons \(p_i\) le prix du niveau \(i\) du côté où l’on se sert (\(a_i\) pour un achat, \(b_i\) pour une vente). Le <b>prix moyen</b> est la moyenne des prix pondérée par les quantités prises,</p>
+  <p lang="en">The last level reached is the first one whose cumulative depth is enough, \(K = \min\{k : Q_k \ge Q\}\). Here \(Q_3 = 900 < 1000 \le Q_4 = 1500\), so \(K = 4\). The order empties levels 1 to \(K - 1\) and takes the rest, \(Q - Q_{K-1}\), at level \(K\). Write \(p_i\) for the price of level \(i\) on the side the order takes from (\(a_i\) for a purchase, \(b_i\) for a sale). The <b>average price</b> is the mean of the prices weighted by the quantities taken,</p>
+  \[ \bar p(Q) = \frac{1}{Q} \Bigl[ \sum_{i=1}^{K-1} p_i\, q_i + p_K \bigl( Q - Q_{K-1} \bigr) \Bigr] . \]
+  <p lang="fr">Ici \(\bar p(1000) = 10{,}028\)&nbsp;$. Par rapport au milieu de la fourchette, un achat coûte donc, par action,</p>
+  <p lang="en">Here \(\bar p(1000) = \$10.028\). Compared with the mid-price, a purchase therefore costs, per share,</p>
+  <div lang="fr">\[ \bar p(Q) - m = \underbrace{\frac{a - b}{2}}_{\text{demi-fourchette}} + \underbrace{\bar p(Q) - a}_{\text{profondeur}} . \]</div>
+  <div lang="en">\[ \bar p(Q) - m = \underbrace{\frac{a - b}{2}}_{\text{half-spread}} + \underbrace{\bar p(Q) - a}_{\text{depth}} . \]</div>
+  <p lang="fr">Tout le monde paie la demi-fourchette, même pour une seule action. La profondeur ne coûte qu’aux ordres plus gros que la quantité offerte au meilleur prix. Dans l’exemple, l’achat coûte \(1 + 1{,}8 = 2{,}8\)&nbsp;¢ par action, soit 28&nbsp;$. La vente, de l’autre côté du carnet, coûte \(1 + 1{,}2 = 2{,}2\)&nbsp;¢ par action, soit 22&nbsp;$. Voilà les 50&nbsp;$.</p>
+  <p lang="en">Everyone pays the half-spread, even for a single share. Depth only costs orders larger than the quantity offered at the best price. In the example, buying costs \(1 + 1.8 = 2.8\)¢ per share, that is $28. Selling, on the other side of the book, costs \(1 + 1.2 = 2.2\)¢ per share, that is $22. There are the $50.</p>
+  <p lang="fr">On peut attribuer le coût de la profondeur à chaque changement de niveau. En passant du niveau \(k\) au niveau \(k+1\), l’ordre paie l’écart \(a_{k+1} - a_k\) sur toutes les actions qui lui manquent encore, \(Q - Q_k\) :</p>
+  <p lang="en">The cost of depth can be split between the changes of level. When going from level \(k\) to level \(k+1\), the order pays the gap \(a_{k+1} - a_k\) on all the shares it still needs, \(Q - Q_k\):</p>
+  \[ \bar p(Q) - a = \frac{1}{Q} \sum_{k=1}^{K-1} (a_{k+1} - a_k)(Q - Q_k) . \]
+  <p lang="fr">Pour nos 1000 actions, cela fait \((1 \times 700 + 2 \times 500 + 1 \times 100)/1000 = 1{,}8\)&nbsp;¢. Plus de la moitié vient du passage du niveau 2 au niveau 3, qui saute deux échelons d’un coup à cause du trou à 10,03&nbsp;$.</p>
+  <p lang="en">For our 1000 shares, this gives \((1 \times 700 + 2 \times 500 + 1 \times 100)/1000 = 1.8\)¢. More than half comes from the jump between levels 2 and 3, two ticks at once because of the gap at $10.03.</p>
+  <p class="key" lang="fr">Le prix affiché est celui d’une petite quantité. Le prix d’un ordre dépend de sa taille.</p>
+  <p class="key" lang="en">The quoted price is the price of a small quantity. The price of an order depends on its size.</p>
+  <div class="runnable" data-src="examples/round-trip"></div>
+  <figure class="fig" data-fig="walk">
+    <div class="fig-body"></div>
+    <figcaption>
+      <span lang="fr">Le carnet de la leçon. La partie foncée de chaque barre est ce que prend votre ordre. Dans le graphique, l’écart vertical entre les deux courbes est le coût par action d’un aller-retour immédiat : il commence à la fourchette, puis s’élargit avec la quantité.</span>
+      <span lang="en">The book of the lesson. The dark part of each bar is what your order takes. In the chart, the vertical gap between the two curves is the cost per share of an immediate round trip: it starts at the spread, then widens with the quantity.</span>
+    </figcaption>
+  </figure>
+  <p lang="fr">C’est pourquoi les gros investisseurs découpent leurs ordres : entre deux morceaux, de nouveaux ordres à cours limité regarnissent le carnet. Le découpage a son propre coût, car le prix peut bouger pendant qu’on attend.</p>
+  <p lang="en">This is why large investors split their orders: between two pieces, new limit orders fill the book again. Splitting has a cost of its own, since the price can move in the meantime.</p>
+</section>
+
+<section id="orders">
+  <h2><span lang="fr">6. Au marché ou à cours limité?</span><span lang="en">6. Market or limit order?</span></h2>
+  <p lang="fr">Les deux ordres échangent une certitude contre une autre.</p>
+  <p lang="en">The two orders trade one certainty for another.</p>
+  <table class="plain">
+    <thead><tr>
+      <th></th>
+      <th><span lang="fr">Ordre au marché</span><span lang="en">Market order</span></th>
+      <th><span lang="fr">Ordre à cours limité</span><span lang="en">Limit order</span></th>
+    </tr></thead>
+    <tbody>
+      <tr><td><span lang="fr">Exécution</span><span lang="en">Execution</span></td><td><span lang="fr">immédiate, s’il y a assez d’ordres en face</span><span lang="en">immediate, if enough orders wait on the other side</span></td><td><span lang="fr">incertaine : peut-être jamais</span><span lang="en">uncertain: maybe never</span></td></tr>
+      <tr><td><span lang="fr">Prix</span><span lang="en">Price</span></td><td><span lang="fr">inconnu d’avance</span><span lang="en">not known in advance</span></td><td><span lang="fr">jamais pire que la limite</span><span lang="en">never worse than the limit</span></td></tr>
+      <tr><td><span lang="fr">Fourchette</span><span lang="en">Spread</span></td><td><span lang="fr">on la paie</span><span lang="en">you pay it</span></td><td><span lang="fr">on peut la gagner, si l’ordre attend puis s’exécute</span><span lang="en">you can earn it, if the order waits and then trades</span></td></tr>
+      <tr><td><span lang="fr">Risque</span><span lang="en">Risk</span></td><td><span lang="fr">un carnet peu garni</span><span lang="en">a thin book</span></td><td><span lang="fr">la sélection adverse</span><span lang="en">adverse selection</span></td></tr>
+    </tbody>
+  </table>
+  <p lang="fr">La <b>sélection adverse</b> est le piège de celui qui attend. Un ordre d’achat à 9,99&nbsp;$ s’exécute surtout quand beaucoup de gens veulent vendre, donc souvent juste avant une baisse. Si le prix monte, l’ordre reste dans la file. Les <b>teneurs de marché</b>, qui affichent en permanence un prix d’achat et un prix de vente, vivent de la fourchette, et la fourchette doit couvrir ce risque.</p>
+  <p lang="en"><b>Adverse selection</b> is the trap of the one who waits. An order to buy at $9.99 trades mostly when many people want to sell, hence often just before a fall. If the price rises, the order stays in the line. <b>Market makers</b>, who post a buying price and a selling price at all times, live on the spread, and the spread has to cover this risk.</p>
+</section>
+
+<section id="flow">
+  <h2><span lang="fr">7. Le carnet en mouvement</span><span lang="en">7. The book in motion</span></h2>
+  <p lang="fr">Jusqu’ici, le carnet était une photo. Pour le voir bouger, simulons un marché où personne ne réfléchit : les ordres, tous de 100 actions, arrivent au hasard. De chaque côté,</p>
+  <p lang="en">So far, the book was a still picture. To see it move, let us simulate a market where nobody thinks: orders, all for 100 shares, arrive at random. On each side,</p>
+  <ul lang="fr">
+    <li>des ordres à cours limité arrivent au taux \(\lambda\) par seconde à chacun des \(D = 10\) prix les plus proches du meilleur prix opposé&nbsp;;</li>
+    <li>des ordres au marché arrivent au taux \(\mu\) par seconde&nbsp;;</li>
+    <li>chaque ordre en attente est annulé au taux \(\theta\) par seconde : il patiente donc au plus \(1/\theta\) secondes en moyenne.</li>
+  </ul>
+  <ul lang="en">
+    <li>limit orders arrive at rate \(\lambda\) per second at each of the \(D = 10\) prices nearest to the best opposite price;</li>
+    <li>market orders arrive at rate \(\mu\) per second;</li>
+    <li>each waiting order is cancelled at rate \(\theta\) per second: it therefore waits at most \(1/\theta\) seconds on average.</li>
+  </ul>
+  <figure class="fig" data-fig="flow">
+    <div class="fig-body"></div>
+    <figcaption>
+      <span lang="fr">Un marché simulé. En haut, le carnet autour du prix, avec la fourchette en gris&nbsp;; en bas, les deux meilleurs prix pendant la dernière minute. Envoyez un gros ordre et regardez la fourchette s’ouvrir, puis se refermer. Les moyennes repartent de zéro quand vous changez un taux.</span>
+      <span lang="en">A simulated market. At the top, the book around the price, with the spread in grey; at the bottom, the two best prices during the last minute. Send a large order and watch the spread open, then close. The averages start again from zero when you change a rate.</span>
+    </figcaption>
+  </figure>
+  <p lang="fr">Personne n’a de stratégie, et pourtant une fourchette, des files et un prix qui se promène apparaissent d’eux-mêmes. Trois choses à observer :</p>
+  <p lang="en">Nobody has a strategy, and yet a spread, queues and a wandering price appear by themselves. Three things to look for:</p>
+  <ul lang="fr">
+    <li><b>La fourchette mesure l’impatience.</b> Les ordres à cours limité la referment, les ordres au marché l’élargissent. Quand \(\mu\) passe de 1 à 6 par seconde, la fourchette moyenne passe d’environ 1,3 à 3,7&nbsp;¢.</li>
+    <li><b>Un gros ordre déplace le prix.</b> Avec les réglages de départ, un achat de 1000 actions fait monter le milieu de la fourchette d’environ 2&nbsp;¢ en moyenne. La fourchette se referme en quelques secondes, mais l’essentiel de la hausse reste : les nouveaux ordres se placent par rapport aux nouveaux prix.</li>
+    <li><b>Le carnet trouve son équilibre.</b> À long terme, il entre autant d’ordres qu’il en sort : \(2\lambda D = 2\mu + \theta N\), où \(N\) est le nombre moyen d’ordres en attente.</li>
+  </ul>
+  <ul lang="en">
+    <li><b>The spread measures impatience.</b> Limit orders close it, market orders widen it. When \(\mu\) goes from 1 to 6 per second, the average spread goes from about 1.3 to 3.7¢.</li>
+    <li><b>A large order moves the price.</b> With the starting settings, buying 1000 shares raises the mid-price by about 2¢ on average. The spread closes within seconds, but most of the rise stays: new orders are placed relative to the new prices.</li>
+    <li><b>The book finds its balance.</b> In the long run, as many orders come in as go out: \(2\lambda D = 2\mu + \theta N\), where \(N\) is the mean number of waiting orders.</li>
+  </ul>
+  <p lang="fr">On en tire</p>
+  <p lang="en">Hence</p>
+  \[ N = \frac{2(\lambda D - \mu)}{\theta} , \]
+  <p lang="fr">soit \(2 \times (10 - 4)/0{,}2 = 60\) ordres avec les réglages de départ. Comparez avec la moyenne affichée sous la figure : laissez tourner à grande vitesse, elle s’en approche. Le calcul suppose que chaque ordre au marché trouve quelqu’un en face, ce qui n’est plus tout à fait vrai quand le carnet est presque vide.</p>
+  <p lang="en">that is \(2 \times (10 - 4)/0.2 = 60\) orders with the starting settings. Compare with the average shown under the figure: let it run at high speed, and it gets close. The computation assumes that every market order finds someone on the other side, which is no longer quite true when the book is nearly empty.</p>
+  <div class="runnable" data-src="examples/flow"></div>
+  <p lang="fr">Ce modèle « sans intelligence » n’est pas un vrai marché. Les vrais participants réagissent aux nouvelles, au carnet et aux autres. Mais il montre ce que la seule mécanique du carnet suffit à produire.</p>
+  <p lang="en">This “zero-intelligence” model is not a real market. Real participants react to the news, to the book and to one another. But it shows how much the mechanics of the book produce on their own.</p>
+</section>
+
+<section id="price">
+  <h2><span lang="fr">8. Alors, quel est « le » prix?</span><span lang="en">8. So what is “the” price?</span></h2>
+  <p lang="fr">Plusieurs nombres portent ce nom :</p>
+  <p lang="en">Several numbers go by that name:</p>
+  <ul lang="fr">
+    <li>Le <b>dernier prix</b> est celui de la dernière transaction. Il oscille entre \(b\) et \(a\) selon que le dernier arrivé achetait ou vendait, même si le carnet ne change pas.</li>
+    <li>Le <b>milieu de la fourchette</b> \(m\) évite cette oscillation, mais ignore les quantités.</li>
+    <li>Le <b>milieu pondéré</b> tient compte des quantités \(q_b\) et \(q_a\) offertes aux deux meilleurs prix :</li>
+  </ul>
+  <ul lang="en">
+    <li>The <b>last price</b> is that of the latest trade. It bounces between \(b\) and \(a\) depending on whether the last to come was buying or selling, even if the book does not change.</li>
+    <li>The <b>mid-price</b> \(m\) avoids this bounce, but ignores the quantities.</li>
+    <li>The <b>weighted mid-price</b> takes into account the quantities \(q_b\) and \(q_a\) offered at the two best prices:</li>
+  </ul>
+  \[ m_w = \frac{q_b\, a + q_a\, b}{q_b + q_a} . \]
+  <p lang="fr">Les poids sont croisés : une longue file à l’achat pousse \(m_w\) vers le cours <em>vendeur</em>. L’idée est que la file la plus courte se videra sans doute la première. Dans notre carnet, \(q_b = 200\) et \(q_a = 300\), donc \(m_w = (200 \times 10{,}01 + 300 \times 9{,}99)/500 = 9{,}998\)&nbsp;$, un peu sous le milieu. La section suivante met cette intuition à l’épreuve.</p>
+  <p lang="en">The weights are crossed: a long bid queue pushes \(m_w\) towards the <em>ask</em>. The idea is that the shorter queue will probably empty first. In our book, \(q_b = 200\) and \(q_a = 300\), so \(m_w = (200 \times 10.01 + 300 \times 9.99)/500 = \$9.998\), a little below the mid-price. The next section puts this intuition to the test.</p>
+</section>
+
+<section id="model" class="advanced">
+  <h2><span lang="fr">9. La course des deux files</span><span lang="en">9. The race of the two queues</span></h2>
+  <p lang="fr">Le carnet permet-il de prévoir le prochain mouvement du prix? Prenons un titre très échangé, dont la fourchette vaut un seul échelon \(\delta\), et ne regardons que les deux meilleures files : \(n\) ordres à l’achat et \(p\) ordres à la vente, tous de même taille. Si la file à la vente se vide, le prix monte d’un échelon&nbsp;; si la file à l’achat se vide, il descend d’un échelon.</p>
+  <p lang="en">Does the book help to predict the next price move? Take a heavily traded security, whose spread is a single tick \(\delta\), and look only at the two best queues: \(n\) orders at the bid and \(p\) orders at the ask, all of the same size. If the ask queue empties, the price goes up by one tick; if the bid queue empties, it goes down by one tick.</p>
+  <p lang="fr">On suppose que les événements arrivent selon des processus de Poisson indépendants et que chaque file gagne des ordres (à cours limité) au même taux qu’elle en perd (ordres au marché et annulations). À chaque événement, l’une de quatre choses se produit, avec probabilité 1/4 chacune : \(n\) ou \(p\) augmente ou diminue de 1. C’est une version simple du modèle de Cont et de Larrard (2013) dans le cas équilibré.</p>
+  <p lang="en">Assume that events come from independent Poisson processes and that each queue gains orders (limit orders) at the same rate as it loses them (market orders and cancellations). At each event, one of four things happens, each with probability 1/4: \(n\) or \(p\) goes up or down by 1. This is a simple version of the model of Cont and de Larrard (2013) in the balanced case.</p>
+  <p lang="fr">Soit \(P(n, p)\) la probabilité que le prix monte. En conditionnant sur le premier événement,</p>
+  <p lang="en">Let \(P(n, p)\) be the probability that the price goes up. Conditioning on the first event,</p>
+  \[ P(n,p) = \tfrac14 \bigl[ P(n{+}1,p) + P(n{-}1,p) + P(n,p{+}1) + P(n,p{-}1) \bigr], \]
+  <p lang="fr">avec \(P(n, 0) = 1\) (la file à la vente est vide) et \(P(0, p) = 0\). Chaque valeur est la moyenne de ses quatre voisines : \(P\) est une <b>fonction harmonique discrète</b> sur le quart de plan.</p>
+  <p lang="en">with \(P(n, 0) = 1\) (the ask queue is empty) and \(P(0, p) = 0\). Each value is the mean of its four neighbours: \(P\) is a <b>discrete harmonic function</b> on the quarter plane.</p>
+  <p lang="fr"><b>La solution exacte.</b> Cherchons des solutions de la forme \(\sin(nt)\,\lambda^p\). L’équation donne \(2\cos t + \lambda + 1/\lambda = 4\), dont on garde la racine \(\lambda(t)\) plus petite que 1. Il reste à combiner ces solutions pour obtenir 1 au bord \(p = 0\). Comme \(\int_0^\pi \sin(nt) \cot(t/2)\,dt = \pi\) pour tout entier \(n \ge 1\),</p>
+  <p lang="en"><b>The exact solution.</b> Look for solutions of the form \(\sin(nt)\,\lambda^p\). The equation gives \(2\cos t + \lambda + 1/\lambda = 4\), of which we keep the root \(\lambda(t)\) smaller than 1. It remains to combine these solutions so as to get 1 on the edge \(p = 0\). Since \(\int_0^\pi \sin(nt) \cot(t/2)\,dt = \pi\) for every integer \(n \ge 1\),</p>
+  \[ P(n,p) = \frac{1}{\pi} \int_0^\pi \sin(nt)\, \cot\frac{t}{2}\; \lambda(t)^p \, dt , \]
+  \[ \lambda(t) = 2 - \cos t - \sqrt{(2 - \cos t)^2 - 1} . \]
+  <p lang="fr"><b>De longues files.</b> Quand \(n\) et \(p\) sont grands, l’équation devient celle de Laplace, \(\partial^2 P/\partial n^2 + \partial^2 P/\partial p^2 = 0\). Dans le quart de plan, l’angle polaire est harmonique et constant sur chaque bord. Il suffit de le mettre à l’échelle :</p>
+  <p lang="en"><b>Long queues.</b> When \(n\) and \(p\) are large, the equation becomes that of Laplace, \(\partial^2 P/\partial n^2 + \partial^2 P/\partial p^2 = 0\). In the quarter plane, the polar angle is harmonic and constant on each edge. It only needs rescaling:</p>
+  \[ P(n,p) \approx \frac{2}{\pi} \arctan\frac{n}{p} . \]
+  <p lang="fr">Avec 8 ordres à l’achat contre 2 à la vente, la valeur exacte est \(P(8, 2) \approx 84{,}3\,\%\) et la limite donne 84,4&nbsp;%. Le milieu pondéré revient à prendre la proportion \(n/(n+p) = 80\,\%\) : le bon sens de variation, mais pas tout à fait la bonne probabilité.</p>
+  <p lang="en">With 8 orders at the bid against 2 at the ask, the exact value is \(P(8, 2) \approx 84.3\%\) and the limit gives 84.4%. The weighted mid-price amounts to taking the share \(n/(n+p) = 80\%\): the right direction, but not quite the right probability.</p>
+  <figure class="fig" data-fig="queues">
+    <div class="fig-body"></div>
+    <figcaption>
+      <span lang="fr">La probabilité que le prochain mouvement soit une hausse, selon la part des ordres qui sont à l’achat. La courbe pleine est la limite pour de longues files&nbsp;; la droite pointillée, la proportion \(n/(n+p)\).</span>
+      <span lang="en">The probability that the next move is a rise, against the share of the orders that are at the bid. The solid curve is the limit for long queues; the dotted line, the share \(n/(n+p)\).</span>
+    </figcaption>
+  </figure>
+  <div class="runnable" data-src="examples/queues"></div>
+  <p lang="fr">Une curiosité : chaque course finit avec probabilité 1, mais sa durée moyenne est infinie. Quelques courses très longues suffisent à la rendre infinie, et la simulation doit donc fixer une durée maximale.</p>
+  <p lang="en">A curiosity: every race ends with probability 1, but its mean duration is infinite. A few very long races are enough to make it so, and the simulation therefore has to set a maximum duration.</p>
+  <p lang="fr"><b>Prévoir n’est pas gagner.</b> Supposons qu’on achète au marché, au prix \(a\), qu’on attende le prochain mouvement, puis qu’on revende au marché. Si le prix monte, le nouveau cours acheteur est l’ancien cours vendeur \(a\) : gain nul. S’il descend, le nouveau cours acheteur est \(b - \delta = a - 2\delta\) : on perd \(2\delta\). Le gain espéré est donc</p>
+  <p lang="en"><b>Predicting is not earning.</b> Suppose you buy at market, at price \(a\), wait for the next move, then sell at market. If the price goes up, the new bid is the old ask \(a\): zero gain. If it goes down, the new bid is \(b - \delta = a - 2\delta\): you lose \(2\delta\). The expected gain is therefore</p>
+  \[ -2\delta\,\bigl(1 - P(n,p)\bigr) \le 0 . \]
+  <p lang="fr">Même en devinant la direction 84 fois sur 100, on perd en moyenne \(0{,}31\,\delta\) par action. La fourchette mange toute la prévision. Dans ce modèle, l’information du carnet aide surtout à choisir le <em>moment</em> d’un ordre qu’on voulait passer de toute façon.</p>
+  <p lang="en">Even when guessing the direction 84 times out of 100, you lose \(0.31\,\delta\) per share on average. The spread eats up the whole forecast. In this model, the information of the book mostly helps to choose the <em>timing</em> of an order that you wanted to place anyway.</p>
+  <p lang="fr">Le modèle est volontairement pauvre : de vrais ordres ont des tailles différentes, leurs arrivées dépendent les unes des autres, et une partie du volume est cachée. Il ne faut pas lire ses probabilités comme celles d’un vrai titre.</p>
+  <p lang="en">The model is deliberately poor: real orders have different sizes, their arrivals depend on one another, and part of the volume is hidden. Its probabilities should not be read as those of a real security.</p>
+</section>
+
+<section id="takeaways" class="takeaways">
+  <h2><span lang="fr">À retenir</span><span lang="en">Takeaways</span></h2>
+  <ul lang="fr">
+    <li>Un titre n’a pas un prix, mais un carnet : des prix d’achat, des prix de vente, et une quantité pour chacun.</li>
+    <li>Un niveau est un prix occupé, avec sa file d’ordres. La profondeur cumulée \(Q_k\) dit combien on peut échanger sans aller plus loin que le niveau \(k\).</li>
+    <li>Le meilleur prix passe d’abord&nbsp;; à prix égal, le plus ancien.</li>
+    <li>Un ordre au marché coûte la demi-fourchette, plus la profondeur s’il est gros : \(\bar p(Q) - m = (a-b)/2 + (\bar p(Q) - a)\).</li>
+    <li>Les ordres à cours limité remplissent le carnet et resserrent la fourchette&nbsp;; les ordres au marché le vident et l’élargissent.</li>
+    <li>L’ordre au marché garantit l’exécution, l’ordre à cours limité garantit le prix. Aucun ne garantit les deux.</li>
+    <li>Le déséquilibre des files renseigne sur le prochain mouvement, \(P \approx \frac{2}{\pi}\arctan(n/p)\), mais pas assez, dans ce modèle, pour payer la fourchette.</li>
+  </ul>
+  <ul lang="en">
+    <li>A security does not have a price but a book: buying prices, selling prices, and a quantity for each.</li>
+    <li>A level is an occupied price, with its queue of orders. The cumulative depth \(Q_k\) says how much you can trade without going beyond level \(k\).</li>
+    <li>The best price goes first; at equal prices, the oldest order.</li>
+    <li>A market order costs the half-spread, plus depth if it is large: \(\bar p(Q) - m = (a-b)/2 + (\bar p(Q) - a)\).</li>
+    <li>Limit orders fill the book and narrow the spread; market orders empty it and widen the spread.</li>
+    <li>A market order guarantees execution, a limit order guarantees the price. Neither guarantees both.</li>
+    <li>The imbalance of the queues tells something about the next move, \(P \approx \frac{2}{\pi}\arctan(n/p)\), but not enough, in this model, to pay for the spread.</li>
+  </ul>
+</section>
+
+<section id="exercises">
+  <h2><span lang="fr">Exercices</span><span lang="en">Exercises</span></h2>
+  <ol class="exercises">
+    <li>
+      <p lang="fr">Dans le carnet de la section 2, vous vendez 700 actions au marché. Quel est le prix moyen, et combien l’ordre coûte-t-il par rapport au milieu de la fourchette?</p>
+      <p lang="en">In the book of section 2, you sell 700 shares at market. What is the average price, and how much does the order cost compared with the mid-price?</p>
+      <details><summary><span lang="fr">Solution</span><span lang="en">Solution</span></summary>
+        <p lang="fr">On reçoit \(200 \times 9{,}99 + 400 \times 9{,}98\) \({}+ 100 \times 9{,}97 = 6987\)&nbsp;$, soit environ 9,9814&nbsp;$ par action. Au milieu de la fourchette, on aurait reçu 7000&nbsp;$ : l’ordre coûte 13&nbsp;$, dont 7&nbsp;$ de demi-fourchette.</p>
+        <p lang="en">You receive \(200 \times 9.99 + 400 \times 9.98\) \({}+ 100 \times 9.97 = \$6987\), about $9.9814 per share. At the mid-price, you would have received $7000: the order costs $13, of which $7 is the half-spread.</p>
+      </details>
+    </li>
+    <li>
+      <p lang="fr">Dans le carnet de la section 2, un acheteur place un ordre à cours limité de 100 actions à 10,00&nbsp;$, puis un vendeur en place un de 300 actions à 10,03&nbsp;$. Quels sont le nouveau milieu de la fourchette et le nouveau numéro du niveau à 10,04&nbsp;$? Jusqu’à quel niveau va maintenant un achat au marché de 1000 actions?</p>
+      <p lang="en">In the book of section 2, a buyer places a limit order for 100 shares at $10.00, then a seller places one for 300 shares at $10.03. What are the new mid-price and the new number of the level at $10.04? Which level does a market order to buy 1000 shares reach now?</p>
+      <details><summary><span lang="fr">Solution</span><span lang="en">Solution</span></summary>
+        <p lang="fr">L’achat à 10,00&nbsp;$ tombe dans la fourchette : il devient le niveau 1 à l’achat, et le milieu passe à \((10{,}00 + 10{,}01)/2 = 10{,}005\)&nbsp;$. La vente à 10,03&nbsp;$ crée un troisième niveau à la vente&nbsp;; celui de 10,04&nbsp;$ devient le quatrième. Les profondeurs cumulées sont maintenant 300, 500, 800, 1200, … : l’achat de 1000 actions va jusqu’au niveau 4. C’est le même numéro qu’avant, mais à 10,04&nbsp;$ au lieu de 10,05&nbsp;$.</p>
+        <p lang="en">The buy order at $10.00 falls inside the spread: it becomes level 1 of the bids, and the mid-price moves to \((10.00 + 10.01)/2 = \$10.005\). The sell order at $10.03 creates a third ask level; the one at $10.04 becomes the fourth. The cumulative depths are now 300, 500, 800, 1200, …: buying 1000 shares reaches level 4. This is the same number as before, but at $10.04 instead of $10.05.</p>
+      </details>
+    </li>
+    <li>
+      <p lang="fr">Vous voulez acheter 1000 actions sans payer plus de 10,02&nbsp;$ chacune. Quel ordre placer, et que devient le carnet?</p>
+      <p lang="en">You want to buy 1000 shares without paying more than $10.02 for any of them. Which order should you place, and what becomes of the book?</p>
+      <details><summary><span lang="fr">Solution</span><span lang="en">Solution</span></summary>
+        <p lang="fr">Un ordre d’achat à cours limité de 10,02&nbsp;$. Il prend 300 actions à 10,01&nbsp;$ et 200 à 10,02&nbsp;$. Les 500 autres attendent à 10,02&nbsp;$, qui devient le cours acheteur. Le cours vendeur passe à 10,04&nbsp;$, et le milieu de la fourchette à 10,03&nbsp;$ : votre ordre a fait bouger le prix, et rien ne garantit que le reste s’exécutera.</p>
+        <p lang="en">A limit order to buy at $10.02. It takes 300 shares at $10.01 and 200 at $10.02. The other 500 wait at $10.02, which becomes the bid. The ask moves to $10.04, and the mid-price to $10.03: your order has moved the price, and nothing guarantees that the rest will trade.</p>
+      </details>
+    </li>
+    <li class="advanced">
+      <p lang="fr">Un carnet offre \(q\) actions à chaque échelon à partir de \(a\). Montrez qu’un achat au marché de \(Q = kq\) actions, \(k\) entier, a pour prix moyen \(a + (k-1)\delta/2\). Comment le coût total de la profondeur croît-il avec \(Q\)? Que gagne-t-on à couper l’ordre en deux, si le carnet se regarnit entre les deux moitiés?</p>
+      <p lang="en">A book offers \(q\) shares at every tick from \(a\) up. Show that a market order to buy \(Q = kq\) shares, \(k\) an integer, has average price \(a + (k-1)\delta/2\). How does the total cost of depth grow with \(Q\)? What do you gain by cutting the order in two, if the book fills up again between the two halves?</p>
+      <details><summary><span lang="fr">Solution</span><span lang="en">Solution</span></summary>
+        <p lang="fr">\(\bar p = \frac{1}{kq} \sum_{i=0}^{k-1} q\,(a + i\delta) = a + \frac{(k-1)\delta}{2}\). Le coût total de la profondeur, \(Q\,(k-1)\,\delta/2 = \frac{\delta}{2}\bigl(\frac{Q^2}{q} - Q\bigr)\), est quadratique en \(Q\). Avec deux moitiés (\(k\) pair), il devient \(\frac{\delta}{2}\bigl(\frac{Q^2}{2q} - Q\bigr)\) : on économise \(\delta Q^2/(4q)\), la moitié du terme quadratique. La demi-fourchette, elle, ne change pas.</p>
+        <p lang="en">\(\bar p = \frac{1}{kq} \sum_{i=0}^{k-1} q\,(a + i\delta) = a + \frac{(k-1)\delta}{2}\). The total cost of depth, \(Q\,(k-1)\,\delta/2 = \frac{\delta}{2}\bigl(\frac{Q^2}{q} - Q\bigr)\), is quadratic in \(Q\). With two halves (\(k\) even), it becomes \(\frac{\delta}{2}\bigl(\frac{Q^2}{2q} - Q\bigr)\): you save \(\delta Q^2/(4q)\), half of the quadratic term. The half-spread does not change.</p>
+      </details>
+    </li>
+    <li class="advanced">
+      <p lang="fr">Dans le modèle de la section 9, avec de longues files, quel rapport \(n/p\) donne une probabilité de hausse de 75&nbsp;%? Comparez avec la réponse que donnerait la proportion \(n/(n+p)\).</p>
+      <p lang="en">In the model of section 9, with long queues, which ratio \(n/p\) gives a probability of a rise of 75%? Compare with the answer that the share \(n/(n+p)\) would give.</p>
+      <details><summary><span lang="fr">Solution</span><span lang="en">Solution</span></summary>
+        <p lang="fr">\(\frac{2}{\pi}\arctan(n/p) = \frac34\) donne \(n/p = \tan(3\pi/8) = 1 + \sqrt2 \approx 2{,}41\). La proportion demanderait \(n/p = 3\). Le modèle réagit plus vite au déséquilibre.</p>
+        <p lang="en">\(\frac{2}{\pi}\arctan(n/p) = \frac34\) gives \(n/p = \tan(3\pi/8) = 1 + \sqrt2 \approx 2.41\). The share would require \(n/p = 3\). The model reacts faster to the imbalance.</p>
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section id="code">
+  <h2><span lang="fr">Le code de la leçon</span><span lang="en">The code of the lesson</span></h2>
+  <p lang="fr">Tout le code de cette page est dans le dépôt <a href="https://github.com/fbastin/finance-lessons">finance-lessons</a> : le carnet et les calculs dans <a href="book.mjs" target="_blank"><code>lessons/02-order-book/book.mjs</code></a>, le marché simulé dans <a href="flow.mjs" target="_blank"><code>flow.mjs</code></a>, les exemples dans <code>lessons/02-order-book/examples/</code>, et les tests, qui vérifient les nombres de la page et comparent la simulation à la probabilité exacte, dans <a href="book.test.mjs" target="_blank"><code>book.test.mjs</code></a>. Avec Node.js 20 ou plus récent, <code>node lessons/02-order-book/examples/queues.fr.mjs</code> exécute un exemple.</p>
+  <p lang="en">All the code of this page is in the <a href="https://github.com/fbastin/finance-lessons">finance-lessons</a> repository: the book and the computations in <a href="book.mjs" target="_blank"><code>lessons/02-order-book/book.mjs</code></a>, the simulated market in <a href="flow.mjs" target="_blank"><code>flow.mjs</code></a>, the examples in <code>lessons/02-order-book/examples/</code>, and the tests, which check the numbers of the page and compare the simulation with the exact probability, in <a href="book.test.mjs" target="_blank"><code>book.test.mjs</code></a>. With Node.js 20 or later, <code>node lessons/02-order-book/examples/queues.en.mjs</code> runs an example.</p>
+</section>
+
+<section id="references">
+  <h2><span lang="fr">Pour aller plus loin</span><span lang="en">Further reading</span></h2>
+  <ul class="refs">
+    <li>M. D. Gould, M. A. Porter, S. Williams, M. McDonald, D. J. Fenn, S. D. Howison, « Limit order books », <i>Quantitative Finance</i> 13(11), 2013. <a href="https://arxiv.org/abs/1012.0349">arXiv:1012.0349</a></li>
+    <li>E. Smith, J. D. Farmer, L. Gillemot, S. Krishnamurthy, « Statistical theory of the continuous double auction », <i>Quantitative Finance</i> 3(6), 2003.</li>
+    <li>R. Cont, S. Stoikov, R. Talreja, « A stochastic model for order book dynamics », <i>Operations Research</i> 58(3), 2010.</li>
+    <li>R. Cont, A. de Larrard, « Price dynamics in a Markovian limit order market », <i>SIAM Journal on Financial Mathematics</i> 4(1), 2013. <a href="https://arxiv.org/abs/1104.4596">arXiv:1104.4596</a></li>
+    <li>S. Stoikov, « The micro-price: a high-frequency estimator of future prices », <i>Quantitative Finance</i> 18(12), 2018.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="bottom">
+  <a href="../../index.html"><span lang="fr">Toutes les leçons</span><span lang="en">All the lessons</span></a>
+</footer>
+
+<script src="../../shared/vendor/katex/katex.min.js"></script>
+<script src="../../shared/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="../../shared/vendor/codemirror.min.js"></script>
+<script type="module" src="figures.mjs"></script>
+</body>
+</html>
