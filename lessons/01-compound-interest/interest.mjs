@@ -1,5 +1,5 @@
 // Compound interest: growth, rates and their conversions, present values, loans.
-// Lesson 03, "Compound interest". Every function works in Node and in the browser.
+// Lesson 01, "Compound interest". Every function works in Node and in the browser.
 // Rates are decimals: 0.06 means 6 %. Times are in years unless a function says otherwise.
 //
 // Powers are computed as exp(t · log1p(i)) and rates as expm1(…): with a tiny rate, 1 + i

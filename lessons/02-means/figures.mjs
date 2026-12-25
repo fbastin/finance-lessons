@@ -1,4 +1,4 @@
-// The two figures of lesson 01: the calculator of a series of returns, and the simulation
+// The two figures of lesson 02: the calculator of a series of returns, and the simulation
 // of many investments (expected wealth against median wealth).
 import { start, onLang, L, h, pct, num, money, slider, math } from '../../shared/lesson.mjs';
 import { lineChart, legend } from '../../shared/chart.mjs';

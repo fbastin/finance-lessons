@@ -1,5 +1,5 @@
 // A limit order book: orders that wait, orders that trade, and what a trade costs.
-// Lesson 02, "Limit order book". Every function works in Node and in the
+// Lesson 03, "Limit order book". Every function works in Node and in the
 // browser. Prices are integers, in cents (1001 means $10.01): sums of cents are exact, sums
 // of 0.01 are not. Quantities are numbers of shares.
 

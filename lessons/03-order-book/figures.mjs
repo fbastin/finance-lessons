@@ -1,4 +1,4 @@
-// The four figures of lesson 02: the levels of the book, a market order that walks through
+// The four figures of lesson 03: the levels of the book, a market order that walks through
 // the book, a book in motion, and the probability that the price goes up given the two queues.
 import { start, onLang, L, h, pct, num, money, slider, math } from '../../shared/lesson.mjs';
 import { lineChart, legend } from '../../shared/chart.mjs';

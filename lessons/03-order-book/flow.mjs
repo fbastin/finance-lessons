@@ -1,5 +1,5 @@
 // A book in motion: orders that arrive at random, without any strategy.
-// Lesson 02, section 7. A simple version of the models of Smith, Farmer, Gillemot and
+// Lesson 03, section 7. A simple version of the models of Smith, Farmer, Gillemot and
 // Krishnamurthy (2003) and of Cont, Stoikov and Talreja (2010).
 //
 // Every order is for 100 shares. Times are in seconds, prices in cents. On each side:

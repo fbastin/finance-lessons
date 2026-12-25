@@ -1,5 +1,5 @@
 // Arithmetic and geometric means of returns, simple and log returns.
-// Lesson 01, "Arithmetic or geometric mean?" Every function works in Node and in the browser.
+// Lesson 02, "Arithmetic or geometric mean?" Every function works in Node and in the browser.
 // Returns are decimals: 0.05 means +5 %, -0.5 means -50 %.
 
 import { MRG32k3a } from '../../lib/random.mjs';

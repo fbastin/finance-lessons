@@ -1,4 +1,4 @@
-// The three figures of lesson 03: simple against compound growth, the effective rate as
+// The three figures of lesson 01: simple against compound growth, the effective rate as
 // compounding gets more frequent, and the repayment of a loan.
 import { start, onLang, L, h, pct, num, money, slider, math } from '../../shared/lesson.mjs';
 import { lineChart, legend } from '../../shared/chart.mjs';

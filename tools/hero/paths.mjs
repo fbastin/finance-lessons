@@ -1,6 +1,6 @@
 // Writes the paths drawn on the picture of the list of lessons (hero.py): wealth paths of
-// lesson 01's lognormal model, with their median and their expectation.
-import { simulatePaths, lognormalTheory } from '../../lessons/01-means/means.mjs';
+// lesson 02's lognormal model, with their median and their expectation.
+import { simulatePaths, lognormalTheory } from '../../lessons/02-means/means.mjs';
 
 const mu = 0.07, sigma = 0.2, years = 30, steps = 12;   // monthly points, for smoother ink
 const th = lognormalTheory(mu, sigma, 1);
